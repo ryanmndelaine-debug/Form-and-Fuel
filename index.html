@@ -191,14 +191,11 @@ document.getElementById('todayLabel').textContent=new Date().toLocaleDateString(
 document.getElementById('workoutDate').value=today();document.getElementById('diaryDate').value=today();document.getElementById('weightDate').value=today();renderExercisePicker();renderFoodPicker();renderDraft();renderSavedWorkouts();renderSavedMeals();renderPrograms();refreshDashboard();
 </script>
 <script>
-/* FORM & FUEL: Supabase authentication, per-user cloud sync and workout progression */
+/* FORM & FUEL: Supabase configuration */
+const SUPABASE_URL = https://ssexacdkhoprstlgxbwf.supabase.co;
+const SUPABASE_ANON_KEY = sb_publishable_h5JphmOHChZofIVi2j-CEA_ZIeXfjHJ;
+
 let sbClient = null;
-let currentUser = null;
-loadPrivateLibraryLocal();
-let activeSession = null;
-let trackerUnit = 'kg';
-let coachSelectedAthlete = null;
-let cloudSaveTimer = null;
 
 function ensureStateShape(){
   state = {...structuredClone(defaults), ...state};
@@ -228,28 +225,58 @@ function setCloudStatus(msg){
   if(el) el.textContent=msg;
 }
 function saveSupabaseConfig(){
-  const url=document.getElementById('sbUrl').value.trim();
-  const key=document.getElementById('sbKey').value.trim();
-  if(!url || !key){alert('Enter your Supabase project URL and anon public key.');return}
-  localStorage.setItem('formFuelSupabaseUrl',url);
-  localStorage.setItem('formFuelSupabaseKey',key);
   initSupabase();
 }
+
 function initSupabase(){
-  const url=localStorage.getItem('formFuelSupabaseUrl')||'';
-  const key=localStorage.getItem('formFuelSupabaseKey')||'';
-  if(document.getElementById('sbUrl')) document.getElementById('sbUrl').value=url;
-  if(document.getElementById('sbKey')) document.getElementById('sbKey').value=key;
-  if(!url || !key || !window.supabase){setCloudStatus('Supabase is not configured yet.');return}
-  sbClient=window.supabase.createClient(url,key);
+  const url = SUPABASE_URL.trim();
+  const key = SUPABASE_ANON_KEY.trim();
+
+  if(document.getElementById('sbUrl')){
+    document.getElementById('sbUrl').value = url;
+  }
+
+  if(document.getElementById('sbKey')){
+    document.getElementById('sbKey').value = key;
+  }
+
+  if(!url || !key || !window.supabase){
+    setCloudStatus('Supabase configuration is missing.');
+    return;
+  }
+
+  if(sbClient) return;
+
+  sbClient = window.supabase.createClient(url, key);
+
   sbClient.auth.getSession().then(({data,error})=>{
-    if(error){setCloudStatus('Supabase connection error: '+error.message);return}
-    if(data.session) onSignedIn(data.session.user);
-    else {setCloudStatus('Supabase connected. Sign in or create an account.');showAuthPanel('Supabase connected. Sign in or create your account.')}
+    if(error){
+      setCloudStatus('Supabase connection error: '+error.message);
+      return;
+    }
+
+    if(data.session){
+      onSignedIn(data.session.user);
+    }else{
+      setCloudStatus('Supabase connected. Sign in or create an account.');
+      showAuthPanel('Supabase connected. Sign in or create your account.');
+    }
   });
+
   sbClient.auth.onAuthStateChange((event,session)=>{
-    if(event==='SIGNED_IN' && session?.user) onSignedIn(session.user);
-    if(event==='SIGNED_OUT'){currentUser=null;state=structuredClone(defaults);privateLibrary={foods:[],meals:[],exercises:[],workouts:[],programs:[]};ensureStateShape();activeSession=null;persistLocalOnly();showAuthPanel('You have signed out.')}
+    if(event==='SIGNED_IN' && session?.user){
+      onSignedIn(session.user);
+    }
+
+    if(event==='SIGNED_OUT'){
+      currentUser=null;
+      state=structuredClone(defaults);
+      privateLibrary={foods:[],meals:[],exercises:[],workouts:[],programs:[]};
+      ensureStateShape();
+      activeSession=null;
+      persistLocalOnly();
+      showAuthPanel('You have signed out.');
+    }
   });
 }
 async function signIn(){
