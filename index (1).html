@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form & Fuel | Training + Nutrition</title>
+<style>
+:root{--bg:#f3f5f7;--panel:#fff;--ink:#17212b;--muted:#687583;--line:#e3e8ed;--accent:#263b4d;--accent2:#dce7ee;--green:#23845b;--orange:#c47a25;--red:#b84b4b;--shadow:0 8px 28px rgba(20,35,48,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1440px;margin:auto;min-height:100vh}.top{background:#172936;color:#fff;padding:20px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:20px;font-weight:800;letter-spacing:.4px}.brand span{color:#b7cbd8}.top small{color:#c1ced6}.layout{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 72px)}aside{background:#fff;border-right:1px solid var(--line);padding:22px 14px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;text-align:left;padding:12px 14px;border-radius:10px;color:#50606d;font-weight:650}.nav button.active,.nav button:hover{background:#eaf0f4;color:#172936}.nav .ico{display:inline-block;width:25px}.main{padding:28px;min-width:0}.page{display:none}.page.active{display:block}.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}.heading h1{font-size:27px;margin:0 0 4px}.sub{color:var(--muted)}.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.two{grid-template-columns:1.25fr .75fr}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:var(--shadow);min-width:0}.card h3{margin:0 0 14px;font-size:16px}.metric{font-size:28px;font-weight:800;margin:5px 0}.muted{color:var(--muted);font-size:13px}.bar{height:9px;background:#edf1f4;border-radius:20px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;background:var(--green);border-radius:20px}.macro-row{display:grid;grid-template-columns:72px 1fr 90px;gap:10px;align-items:center;margin:13px 0}.macro-row .bar{margin:0}.btn{border:0;border-radius:9px;background:#263b4d;color:#fff;padding:10px 15px;font-weight:700}.btn.secondary{background:#eaf0f4;color:#263b4d}.btn.ghost{background:transparent;color:#425563;border:1px solid var(--line)}.btn.danger{background:#fff0f0;color:#a33}.btn.small{padding:7px 10px;font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap}.field{display:grid;gap:5px;margin-bottom:12px}.field label{font-size:13px;color:#52616d;font-weight:650}.field input,.field select{width:100%;border:1px solid #d8e0e6;border-radius:9px;padding:10px 11px;background:#fff;color:var(--ink)}.row{display:flex;gap:12px;align-items:center}.row>*{flex:1}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);font-size:13px}th{color:#62717e;font-weight:700;background:#f8fafb}td input,td select{width:100%;min-width:60px;padding:7px;border:1px solid var(--line);border-radius:7px}.pill{display:inline-block;border-radius:30px;padding:4px 9px;background:#edf2f5;color:#465966;font-size:12px;font-weight:700}.pill.green{background:#e5f4ec;color:#20734f}.pill.orange{background:#fff1df;color:#98601c}.list{display:grid;gap:9px}.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item strong{display:block}.empty{padding:22px;text-align:center;color:var(--muted);background:#f8fafb;border-radius:10px}.food-result,.exercise-result{display:flex;align-items:center;justify-content:space-between;padding:10px;border:1px solid var(--line);border-radius:9px;margin:7px 0;gap:12px}.food-result small,.exercise-result small{display:block;color:var(--muted)}.tagrow{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:11px;padding:4px 7px;border-radius:20px;background:#edf2f5;color:#52616d}.notice{padding:12px 14px;border-radius:10px;background:#eef4f7;color:#405665;font-size:13px;margin-bottom:16px}.meal{margin-bottom:16px}.meal h4{display:flex;justify-content:space-between;margin:0 0 7px}.check{width:17px;height:17px;accent-color:#23845b}.hidden{display:none!important}.chart{height:145px;display:flex;align-items:end;gap:9px;padding:15px 4px 22px;border-bottom:1px solid var(--line)}.chart .col{flex:1;background:#aebfca;border-radius:5px 5px 0 0;position:relative;min-width:12px}.chart .col span{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted);white-space:nowrap;margin-top:5px}.footer{color:#89949d;text-align:center;padding:20px;font-size:12px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{padding:9px;border-right:0;border-bottom:1px solid var(--line);overflow:auto}.nav{display:flex;min-width:max-content}.nav button{padding:10px}.main{padding:18px}.stats{grid-template-columns:repeat(2,1fr)}.two,.three{grid-template-columns:1fr}.top{padding:16px 18px}}
+@media(max-width:480px){.stats{grid-template-columns:1fr 1fr}.metric{font-size:23px}.heading{display:block}.heading .actions{margin-top:12px}.main{padding:13px}.card{padding:14px}}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div id="authOverlay" style="position:fixed;inset:0;background:rgba(12,25,35,.72);z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px">
+  <div class="card" style="width:min(460px,100%);box-shadow:0 20px 60px rgba(0,0,0,.25)">
+    <div class="brand" style="color:#172936;margin-bottom:4px">FORM <span style="color:#6e899b">&</span> FUEL</div>
+    <h2 style="margin:8px 0 4px">Your training workspace</h2>
+    <p class="muted">Sign in or create an account to sync your workouts and progress across devices.</p>
+    <div class="field"><label>Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+    <div class="field"><label>Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 8 characters"></div>
+    <div class="field"><label>Account type (used when creating an account)</label><select id="authRole"><option value="athlete">Athlete</option><option value="coach">Coach</option></select></div>
+    <div class="actions"><button class="btn" onclick="signIn()">Sign in</button><button class="btn secondary" onclick="signUp()">Create account</button></div>
+    <div id="authMessage" class="notice" style="margin-top:12px">First, connect your Supabase project in Settings & data if you have not already.</div>
+    <button class="btn ghost small" style="margin-top:8px" onclick="continueOffline()">Continue in this browser only</button>
+  </div>
+</div>
+<div class="app">
+<header class="top"><div><div class="brand">FORM <span>&</span> FUEL</div><small>Training and nutrition, made practical.</small></div><div style="text-align:right"><strong id="todayLabel"></strong><br><small>Personal training workspace</small></div></header>
+<div class="layout"><aside><nav class="nav">
+<button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+<button data-page="workouts"><span class="ico">▣</span>Workout planner</button>
+<button data-page="tracker"><span class="ico">✓</span>Workout tracker</button>
+<button data-page="nutrition"><span class="ico">◉</span>Meal diary</button>
+<button data-page="calculator"><span class="ico">⌗</span>Macro calculator</button>
+<button data-page="library"><span class="ico">☷</span>Exercise & food library</button>
+<button data-page="progress"><span class="ico">↗</span>Progress</button>
+<button data-page="coach" id="coachNav" class="hidden"><span class="ico">♧</span>Coach dashboard</button>
+<button data-page="settings"><span class="ico">⚙</span>Settings & data</button>
+</nav></aside><main class="main">
+<section id="dashboard" class="page active">
+<div class="heading"><div><h1>Daily overview</h1><div class="sub">A clear look at your nutrition and training today.</div></div><button class="btn" onclick="showPage('nutrition')">+ Log food</button></div>
+<div class="grid stats">
+<div class="card"><div class="muted">Calories consumed</div><div class="metric" id="dashCalories">0</div><div class="muted" id="dashCalTarget">of 2,200 kcal</div><div class="bar"><i id="calBar" style="width:0%"></i></div></div>
+<div class="card"><div class="muted">Protein</div><div class="metric" id="dashProtein">0 g</div><div class="muted" id="dashProteinTarget">of 180 g</div><div class="bar"><i id="proteinBar" style="width:0%"></i></div></div>
+<div class="card"><div class="muted">Carbohydrates</div><div class="metric" id="dashCarbs">0 g</div><div class="muted" id="dashCarbsTarget">of 220 g</div><div class="bar"><i id="carbsBar" style="width:0%"></i></div></div>
+<div class="card"><div class="muted">Fat</div><div class="metric" id="dashFat">0 g</div><div class="muted" id="dashFatTarget">of 65 g</div><div class="bar"><i id="fatBar" style="width:0%"></i></div></div></div>
+<div class="grid two" style="margin-top:16px">
+<div class="card"><h3>Today's nutrition</h3><div id="dashMacroRows"></div><div class="row" style="margin-top:15px"><div><div class="muted">Calories remaining</div><strong class="metric" style="font-size:23px" id="remaining">2,200</strong></div><div><div class="muted">Meals logged</div><strong class="metric" style="font-size:23px" id="mealCount">0</strong></div></div><button class="btn secondary" onclick="showPage('nutrition')">Open meal diary</button></div>
+<div class="card"><h3>Today's training</h3><div id="dashWorkout" class="empty">No workout planned for today yet.</div><div style="margin-top:14px"><button class="btn secondary" onclick="showPage('workouts')">Plan / view workout</button></div></div></div>
+<div class="card" style="margin-top:16px"><h3>Quick start</h3><div class="actions"><button class="btn secondary" onclick="showPage('workouts')">Build a workout</button><button class="btn secondary" onclick="showPage('nutrition')">Add a meal</button><button class="btn secondary" onclick="showPage('calculator')">Calculate macros</button></div></div>
+</section>
+<section id="workouts" class="page">
+<div class="heading"><div><h1>Workout planner</h1><div class="sub">Build a session from the exercise library and record what you complete.</div></div><button class="btn" onclick="newWorkout()">+ New workout</button></div>
+<div class="notice">Your saved workout templates and programs are private to your account. They are not visible to connected coaches. RPE guide: 6 = about 4 reps in reserve · 7 = 3 · 8 = 2 · 9 = 1 · 10 = maximal effort. Use a challenging but controlled effort; RPE is a guide, not a requirement to push through pain.</div>
+<div class="grid two"><div class="card"><h3>Workout details</h3><div class="row"><div class="field"><label>Workout name</label><input id="workoutName" placeholder="e.g. Full Body A"></div><div class="field"><label>Date</label><input id="workoutDate" type="date"></div></div><div class="field"><label>Session focus</label><select id="workoutFocus"><option>General fitness</option><option>Full body strength</option><option>Upper body</option><option>Lower body</option><option>Conditioning</option><option>Mobility / recovery</option></select></div><h3 style="margin-top:20px">Add exercises</h3><div class="row"><div class="field"><label>Search exercise</label><input id="exerciseSearch" placeholder="Search name, muscle or equipment" oninput="renderExercisePicker()"></div><div class="field"><label>Equipment</label><select id="equipmentFilter" onchange="renderExercisePicker()"><option value="">All equipment</option><option>Bodyweight</option><option>Resistance band</option><option>Kettlebell</option><option>Dumbbell</option><option>Gym equipment</option></select></div></div><div id="exercisePicker" style="max-height:330px;overflow:auto"></div></div>
+<div class="card"><h3>Planned exercises</h3><div id="plannedExercises" class="empty">Start by adding exercises from the library.</div><div class="actions" style="margin-top:14px"><button class="btn" onclick="saveWorkout()">Save workout</button><button class="btn ghost" onclick="clearWorkout()">Clear</button></div></div></div>
+<div class="card" style="margin-top:16px"><h3>My workout templates</h3><div id="savedWorkouts" class="empty">No saved workouts yet.</div></div>
+<div class="card" style="margin-top:16px"><h3>Build a training program</h3><div class="row"><div class="field"><label>Program name</label><input id="programName" placeholder="e.g. 4 day strength program"></div><div class="field"><label>Length (weeks)</label><input id="programWeeks" type="number" min="1" max="52" value="8"></div></div><div class="row"><div class="field"><label>Training day label</label><input id="programDayName" placeholder="e.g. Monday · Upper"></div><div class="field"><label>Workout template</label><select id="programWorkoutSelect"></select></div></div><div class="actions"><button class="btn secondary" onclick="addProgramDay()">Add training day</button><button class="btn" onclick="saveProgram()">Save program</button></div><div id="programDraft" class="muted" style="margin-top:10px">Add saved workout templates to build your weekly schedule.</div><div id="savedPrograms" style="margin-top:12px"></div></div>
+</section>
+<section id="tracker" class="page">
+<div class="heading"><div><h1>Workout tracker</h1><div class="sub">Complete your planned workout, log every set and get evidence informed load suggestions.</div></div></div>
+<div class="grid two">
+  <div class="card">
+    <h3>Start a workout</h3>
+    <div class="field"><label>Saved workout</label><select id="trackerTemplate"></select></div>
+    <div class="field"><label>Training units</label><select id="trackerUnits" onchange="setTrackerUnits(this.value)"><option value="kg">Kilograms (kg)</option><option value="lb">Pounds (lb)</option></select></div>
+    <button class="btn" onclick="beginWorkout()">Start workout</button>
+    <div class="notice" style="margin-top:12px">Your suggested weights use your logged performance for that specific exercise. Treat recommendations as starting points and adjust for readiness, technique and pain.</div>
+  </div>
+  <div class="card"><h3>Current session</h3><div id="activeSessionSummary" class="empty">Choose a saved workout to begin.</div><div class="actions" style="margin-top:12px"><button class="btn secondary" onclick="finishWorkout()">Finish and save session</button><button class="btn ghost" onclick="discardWorkoutSession()">Discard</button></div></div>
+</div>
+<div id="activeWorkout" class="grid" style="margin-top:16px"></div>
+<div class="card" style="margin-top:16px"><h3>Recent training sessions</h3><div id="recentSessions" class="empty">Completed workouts will appear here.</div></div>
+</section>
+<section id="coach" class="page">
+<div class="heading"><div><h1>Coach dashboard</h1><div class="sub">Review training history for athletes who have connected their accounts to you.</div></div></div>
+<div class="notice">Coach access is read only. Athletes control their own accounts and choose which coach can view their training and nutrition data.</div>
+<div class="card"><h3>Connected athletes</h3><div id="coachAthletes" class="empty">No athletes connected yet.</div></div>
+<div class="card" style="margin-top:16px"><h3>Athlete overview</h3><div id="coachAthleteDetail" class="empty">Select an athlete to view their training history.</div></div>
+</section>
+<section id="nutrition" class="page">
+<div class="heading"><div><h1>Meal diary</h1><div class="sub">Search foods, enter a portion in grams, and let the app total your macros.</div></div><div class="field" style="min-width:160px;margin:0"><label>Diary date</label><input type="date" id="diaryDate" onchange="renderNutrition()"></div></div>
+<div class="grid two"><div class="card"><h3>Add food</h3><div class="field"><label>Search food</label><input id="foodSearch" placeholder="e.g. chicken breast, rice, yogurt" oninput="renderFoodPicker()"></div><div id="foodPicker" style="max-height:270px;overflow:auto"></div>
+<div class="card" style="padding:12px;margin:10px 0;box-shadow:none"><h4 style="margin:0 0 8px">Create your own food</h4><div class="field"><label>Food name</label><input id="customFoodName" placeholder="e.g. My homemade chicken chili"></div><div class="row"><div class="field"><label>Calories per 100 g</label><input id="customFoodKcal" type="number" min="0" step=".1"></div><div class="field"><label>Protein (g)</label><input id="customFoodP" type="number" min="0" step=".1"></div></div><div class="row"><div class="field"><label>Carbs (g)</label><input id="customFoodC" type="number" min="0" step=".1"></div><div class="field"><label>Fat (g)</label><input id="customFoodF" type="number" min="0" step=".1"></div></div><button class="btn secondary" onclick="saveCustomFood()">Save to my foods</button></div>
+<div class="row"><div class="field"><label>Meal</label><select id="foodMeal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select></div><div class="field"><label>Amount (grams)</label><input id="foodGrams" type="number" min="1" value="100"></div></div><div id="selectedFood" class="notice">Choose a food above to add it to your diary.</div><button class="btn" onclick="addFood()">Add to diary</button></div>
+<div class="card"><h3>Daily totals</h3><div class="metric" id="nutritionCalories">0 kcal</div><div class="muted" id="nutritionCalTarget">Target: 2,200 kcal</div><div id="nutritionMacroRows"></div><div class="notice" style="margin-top:15px">Nutrition values are estimates for the listed food state (raw or cooked). Check packaging and use consistent weighing methods for best accuracy.</div></div></div>
+<div class="card" style="margin-top:16px"><h3>Food diary</h3><div id="foodDiary"></div><div class="actions" style="margin-top:12px"><input id="saveMealName" placeholder="Name this meal" style="max-width:260px"><button class="btn secondary" onclick="saveMealFromToday()">Save today's foods as a meal</button></div></div>
+<div class="card" style="margin-top:16px"><h3>My saved meals</h3><div id="savedMeals" class="empty">Save a meal to reuse it here.</div></div>
+</section>
+<section id="calculator" class="page">
+<div class="heading"><div><h1>Macro calculator</h1><div class="sub">Estimate calorie needs and create a starting macro target.</div></div></div>
+<div class="notice">Enter body weight in either kg or lb; the calculator converts to kg internally. Uses the Mifflin–St Jeor equation as an estimate. Individual needs vary; adjust based on weight trends, training performance, hunger and wellbeing. This is not medical nutrition advice.</div>
+<div class="grid two"><div class="card"><h3>Your details</h3><div class="row"><div class="field"><label>Sex used for equation</label><select id="sex"><option value="male">Male</option><option value="female">Female</option></select></div><div class="field"><label>Age (years)</label><input id="age" type="number" value="30" min="18" max="100"></div></div><div class="row"><div class="field"><label>Height (cm)</label><input id="height" type="number" value="175"></div><div class="field"><label>Body weight</label><div class="row" style="gap:6px"><input id="weight" type="number" value="80" step=".1"><select id="calcWeightUnit" style="max-width:88px"><option value="kg">kg</option><option value="lb">lb</option></select></div></div></div><div class="field"><label>Activity level</label><select id="activity"><option value="1.2">Mostly sedentary (little planned activity)</option><option value="1.375">Light (1–3 active days/week)</option><option value="1.55" selected>Moderate (3–5 active days/week)</option><option value="1.725">Very active (6–7 active days/week)</option><option value="1.9">Extremely active (hard training / physical job)</option></select></div><div class="field"><label>Goal</label><select id="goal"><option value="-400">Fat loss (about 400 kcal below maintenance)</option><option value="0" selected>Maintain weight</option><option value="250">Muscle gain (about 250 kcal above maintenance)</option><option value="150">Performance-focused (small surplus)</option></select></div><div class="field"><label>Protein target (g per kg body weight)</label><input id="proteinFactor" type="number" value="1.8" min="1" max="2.8" step=".1"></div><button class="btn" onclick="calculateMacros()">Calculate targets</button></div>
+<div class="card"><h3>Suggested targets</h3><div id="calcResults" class="empty">Enter your details and calculate to see suggested targets.</div><div class="actions" style="margin-top:14px"><button class="btn secondary" onclick="applyTargets()">Use these targets</button></div><div class="muted" style="margin-top:10px">You can edit targets later in Settings & data.</div></div></div>
+</section>
+<section id="library" class="page">
+<div class="heading"><div><h1>Exercise & food library</h1><div class="sub">Browse the built-in starter database. Food values are per 100 g unless noted.</div></div></div>
+<div class="card" style="margin-bottom:16px"><h3>Create your own exercise</h3><div class="row"><div class="field"><label>Exercise name</label><input id="customExerciseName" placeholder="e.g. Belt squat"></div><div class="field"><label>Equipment</label><input id="customExerciseEquipment" placeholder="e.g. Machine"></div></div><div class="row"><div class="field"><label>Muscles worked</label><input id="customExerciseMuscles" placeholder="e.g. Quads, glutes"></div><div class="field"><label>Movement pattern</label><input id="customExercisePattern" placeholder="e.g. Squat"></div></div><button class="btn secondary" onclick="saveCustomExercise()">Save to my exercises</button></div><div class="grid two"><div class="card"><h3>Exercise library <span class="pill" id="exerciseCount"></span></h3><input class="field" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px" id="libraryExerciseSearch" placeholder="Search exercises..." oninput="renderLibrary()"><div id="libraryExercises" style="max-height:560px;overflow:auto;margin-top:10px"></div></div><div class="card"><h3>Food database <span class="pill" id="foodCount"></span></h3><input style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px" id="libraryFoodSearch" placeholder="Search foods..." oninput="renderLibrary()"><div id="libraryFoods" style="max-height:560px;overflow:auto;margin-top:10px"></div></div></div>
+</section>
+<section id="progress" class="page">
+<div class="heading"><div><h1>Progress</h1><div class="sub">Record body weight in pounds or kilograms and review your training history.</div></div></div>
+<div class="grid two"><div class="card"><h3>Body weight check-in</h3><div class="row"><div class="field"><label>Date</label><input type="date" id="weightDate"></div><div class="field"><label>Body weight</label><div class="row" style="gap:6px"><input type="number" id="weightEntry" step=".1" placeholder="e.g. 79.5"><select id="progressWeightUnit" style="max-width:88px"><option value="kg">kg</option><option value="lb">lb</option></select></div></div></div><button class="btn" onclick="addWeight()">Save check-in</button><div id="weightChart" class="chart"></div><div id="weightHistory"></div></div><div class="card"><h3>Training history</h3><div id="trainingHistory" class="empty">Complete and save workouts to build your history.</div></div></div>
+</section>
+<section id="settings" class="page">
+<div class="heading"><div><h1>Settings & data</h1><div class="sub">Personal targets and local data management.</div></div></div>
+<div class="grid two"><div class="card"><h3>Account and cloud sync</h3>
+<p class="muted">Connect this app to your Supabase project. The project URL and public anon key are saved in this browser. Your password is handled by Supabase Auth.</p>
+<div class="field"><label>Supabase project URL</label><input id="sbUrl" placeholder="https://your-project.supabase.co"></div>
+<div class="field"><label>Supabase anon public key</label><input id="sbKey" placeholder="Supabase publishable or anon key"></div>
+<div class="actions"><button class="btn" onclick="saveSupabaseConfig()">Connect project</button><button class="btn secondary" onclick="showAuthPanel()">Sign in / create account</button></div>
+<div id="cloudStatus" class="notice" style="margin-top:12px">Not connected to a cloud account.</div>
+<div class="field"><label>Your account role</label><select id="accountRole"><option value="athlete">Athlete</option><option value="coach">Coach</option></select></div>
+<div class="field"><label>Your user ID (share this with an athlete or coach)</label><input id="accountUserId" readonly placeholder="Sign in to see your account ID"></div>
+<div class="field"><label>Connect to a coach (paste their user ID)</label><input id="coachIdInput" placeholder="Coach user ID"></div>
+<button class="btn secondary" onclick="connectToCoach()">Connect to coach</button>
+</div><div class="card"><h3>Daily nutrition targets</h3><div class="field"><label>Calories (kcal)</label><input id="targetCalories" type="number"></div><div class="row"><div class="field"><label>Protein (g)</label><input id="targetProtein" type="number"></div><div class="field"><label>Carbs (g)</label><input id="targetCarbs" type="number"></div><div class="field"><label>Fat (g)</label><input id="targetFat" type="number"></div></div><button class="btn" onclick="saveTargets()">Save targets</button></div><div class="card"><h3>Your data</h3><p class="muted">Your data is saved locally as a temporary cache and, when signed in, synced to your private Supabase account. Export a backup periodically.</p><div class="actions"><button class="btn secondary" onclick="exportData()">Export backup (JSON)</button><label class="btn secondary" for="importFile">Import backup</label><input id="importFile" class="hidden" type="file" accept=".json,application/json" onchange="importData(event)"><button class="btn danger" onclick="resetData()">Reset all app data</button></div><p class="muted" style="margin-top:15px">For privacy, avoid entering sensitive medical information. Export a backup regularly if this data matters to you.</p></div></div>
+</section>
+<div class="footer">FORM & FUEL · Training and nutrition workspace · Multiuser beta</div>
+</main></div></div>
+<script>
+const exercises=[
+["Push-up","Bodyweight","Chest, triceps","Horizontal push"],["Pull-up","Bodyweight","Back, biceps","Vertical pull"],["Chin-up","Bodyweight","Back, biceps","Vertical pull"],["Bench dip","Bodyweight","Triceps, chest","Vertical push"],["Bodyweight squat","Bodyweight","Quads, glutes","Squat"],["Reverse lunge","Bodyweight","Quads, glutes","Single-leg"],["Bulgarian split squat","Bodyweight","Quads, glutes","Single-leg"],["Glute bridge","Bodyweight","Glutes, hamstrings","Hip extension"],["Plank","Bodyweight","Core","Core"],["Inverted row","Bodyweight","Back, biceps","Horizontal pull"],
+["Band row","Resistance band","Back, biceps","Horizontal pull"],["Band pull-apart","Resistance band","Rear delts, upper back","Shoulder"],["Band chest press","Resistance band","Chest, triceps","Horizontal push"],["Band face pull","Resistance band","Rear delts, upper back","Shoulder"],["Band biceps curl","Resistance band","Biceps","Arms"],["Band triceps extension","Resistance band","Triceps","Arms"],["Lateral band walk","Resistance band","Glutes, hips","Hip"],["Banded squat","Resistance band","Quads, glutes","Squat"],
+["Kettlebell goblet squat","Kettlebell","Quads, glutes","Squat"],["Kettlebell swing","Kettlebell","Glutes, hamstrings","Hip hinge"],["Kettlebell deadlift","Kettlebell","Posterior chain","Hip hinge"],["Kettlebell clean","Kettlebell","Full body","Power"],["Kettlebell overhead press","Kettlebell","Shoulders, triceps","Vertical push"],["Kettlebell row","Kettlebell","Back, biceps","Horizontal pull"],["Kettlebell reverse lunge","Kettlebell","Quads, glutes","Single-leg"],["Turkish get-up","Kettlebell","Full body, core","Stability"],
+["Dumbbell bench press","Dumbbell","Chest, triceps","Horizontal push"],["Dumbbell incline press","Dumbbell","Upper chest, triceps","Horizontal push"],["Dumbbell shoulder press","Dumbbell","Shoulders, triceps","Vertical push"],["Dumbbell lateral raise","Dumbbell","Side delts","Shoulder"],["One-arm dumbbell row","Dumbbell","Back, biceps","Horizontal pull"],["Dumbbell Romanian deadlift","Dumbbell","Hamstrings, glutes","Hip hinge"],["Dumbbell walking lunge","Dumbbell","Quads, glutes","Single-leg"],["Dumbbell goblet squat","Dumbbell","Quads, glutes","Squat"],["Dumbbell biceps curl","Dumbbell","Biceps","Arms"],["Hammer curl","Dumbbell","Biceps, forearms","Arms"],["Dumbbell overhead triceps extension","Dumbbell","Triceps","Arms"],["Dumbbell chest fly","Dumbbell","Chest","Horizontal push"],
+["Barbell back squat","Gym equipment","Quads, glutes","Squat"],["Barbell bench press","Gym equipment","Chest, triceps","Horizontal push"],["Conventional deadlift","Gym equipment","Posterior chain","Hip hinge"],["Sumo deadlift","Gym equipment","Glutes, adductors","Hip hinge"],["Barbell overhead press","Gym equipment","Shoulders, triceps","Vertical push"],["Barbell row","Gym equipment","Back, biceps","Horizontal pull"],["Lat pulldown","Gym equipment","Lats, biceps","Vertical pull"],["Seated cable row","Gym equipment","Back, biceps","Horizontal pull"],["Leg press","Gym equipment","Quads, glutes","Squat"],["Leg extension","Gym equipment","Quadriceps","Knee extension"],["Seated leg curl","Gym equipment","Hamstrings","Knee flexion"],["Hip thrust","Gym equipment","Glutes","Hip extension"],["Cable chest fly","Gym equipment","Chest","Horizontal push"],["Pec deck","Gym equipment","Chest","Horizontal push"],["Standing calf raise","Gym equipment","Calves","Calf"],["Cable biceps curl","Gym equipment","Biceps","Arms"],["Rope triceps pushdown","Gym equipment","Triceps","Arms"],["Back extension","Gym equipment","Spinal erectors, glutes","Hip extension"],["Cable woodchop","Gym equipment","Core, obliques","Core"]
+].map((e,i)=>({id:i+1,name:e[0],equipment:e[1],muscles:e[2],pattern:e[3]}));
+const foods=[
+["Chicken breast, skinless, raw",120,22.5,0,2.6,"Protein"],["Chicken breast, skinless, cooked",165,31,0,3.6,"Protein"],["Chicken breast, skin-on, cooked",197,29.8,0,7.8,"Protein"],["Chicken thigh, boneless skinless, raw",121,19.7,0,4.2,"Protein"],["Chicken thigh, boneless skinless, cooked",179,24.8,0,8.2,"Protein"],["Chicken thigh, bone-in skin-on, cooked (edible meat)",229,25,0,14,"Protein"],["Chicken drumstick, skinless, cooked (edible meat)",175,28,0,5.7,"Protein"],["Chicken drumstick, skin-on, cooked (edible meat)",216,27,0,11.2,"Protein"],["Lean beef steak, sirloin, raw",150,22,0,6.5,"Protein"],["Lean beef steak, cooked",206,29,0,9,"Protein"],["Salmon, Atlantic, raw",208,20.4,0,13.4,"Protein"],["Salmon, cooked",206,22.1,0,12.4,"Protein"],["Cod, raw",82,17.8,0,0.7,"Protein"],["Haddock, raw",74,16.3,0,0.5,"Protein"],["Tilapia, raw",96,20.1,0,1.7,"Protein"],["Greek yogurt, 0%",59,10.3,3.6,0.4,"Protein"],["Greek yogurt, 2%",73,10,3.9,2,"Protein"],["Greek yogurt, 5%",97,9,3.9,5,"Protein"],["Egg, whole, raw",143,12.6,.7,9.5,"Protein"],["Egg whites, raw",52,10.9,.7,.2,"Protein"],["Canned tuna in water, drained",116,25.5,0,.8,"Protein"],["Cottage cheese, 2%",82,11.1,3.4,2.3,"Protein"],["Turkey breast, cooked",135,29,0,1.5,"Protein"],["Lean ground turkey, cooked",170,27,0,7,"Protein"],
+["Broccoli, raw",34,2.8,6.6,.4,"Vegetable"],["Asparagus, raw",20,2.2,3.9,.1,"Vegetable"],["Carrots, raw",41,.9,9.6,.2,"Vegetable"],["Spinach, raw",23,2.9,3.6,.4,"Vegetable"],["Cauliflower, raw",25,1.9,5,.3,"Vegetable"],["Green beans, raw",31,1.8,7,.2,"Vegetable"],["Zucchini, raw",17,1.2,3.1,.3,"Vegetable"],["Red bell pepper, raw",31,1,6,.3,"Vegetable"],["Mushrooms, raw",22,3.1,3.3,.3,"Vegetable"],["Cucumber, raw",15,.7,3.6,.1,"Vegetable"],
+["White rice, cooked",130,2.7,28.2,.3,"Carbohydrate"],["Brown rice, cooked",123,2.7,25.6,1,"Carbohydrate"],["Red potato, raw",70,1.9,15.9,.1,"Carbohydrate"],["Yellow potato, raw",77,2,17.5,.1,"Carbohydrate"],["Russet potato, raw",79,2.1,18.1,.1,"Carbohydrate"],["Sweet potato, raw",86,1.6,20.1,.1,"Carbohydrate"],["Oats, dry",389,16.9,66.3,6.9,"Carbohydrate"],["Pasta, cooked",157,5.8,30.9,.9,"Carbohydrate"],["Whole wheat bread",247,13,41,4.2,"Carbohydrate"],["Quinoa, cooked",120,4.4,21.3,1.9,"Carbohydrate"],["Banana, raw",89,1.1,22.8,.3,"Carbohydrate"],["Blueberries, raw",57,.7,14.5,.3,"Carbohydrate"]
+].map((f,i)=>({id:i+1,name:f[0],kcal:f[1],p:f[2],c:f[3],f:f[4],category:f[5]}));
+const defaults={targets:{calories:2200,protein:180,carbs:220,fat:65},diary:{},workouts:[],weights:[],profile:{weightUnit:'kg'}};
+let state=load(),selectedFood=null,calc=null,draft=[];
+let privateLibrary={foods:[],meals:[],exercises:[],workouts:[],programs:[]};
+let programDraftDays=[];
+function privateLibraryKey(){return 'formFuelPrivateLibrary_'+(currentUser?.id||'offline')}
+function savePrivateLibrary(){localStorage.setItem(privateLibraryKey(),JSON.stringify(privateLibrary));if(currentUser&&sbClient){sbClient.from('user_private_library').upsert({user_id:currentUser.id,data:privateLibrary,updated_at:new Date().toISOString()},{onConflict:'user_id'}).then(({error})=>{if(error)setCloudStatus('App data saved. Private library sync error: '+error.message);else setCloudStatus('Cloud sync active · private library saved')})}}
+function loadPrivateLibraryLocal(){try{privateLibrary={...privateLibrary,...JSON.parse(localStorage.getItem(privateLibraryKey())||'{}')}}catch(e){}}
+function allFoods(){return [...foods,...privateLibrary.foods]}
+function allExercises(){return [...exercises,...privateLibrary.exercises]}
+function allWorkoutTemplates(){return [...state.workouts,...privateLibrary.workouts]}
+
+function load(){try{return {...structuredClone(defaults),...JSON.parse(localStorage.getItem('formFuelData')||'{}')}}catch(e){return structuredClone(defaults)}}
+function persist(){localStorage.setItem('formFuelData',JSON.stringify(state));refreshDashboard()}
+function today(){return new Date().toISOString().slice(0,10)}
+function fmt(n){return Math.round(n*10)/10}
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='dashboard')refreshDashboard();if(id==='nutrition'){renderNutrition();renderSavedMeals()}if(id==='workouts'){renderExercisePicker();renderSavedWorkouts();renderPrograms()}if(id==='library')renderLibrary();if(id==='progress')renderProgress();if(id==='settings')loadSettings()}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function dayFoods(date){return state.diary[date]||[]}
+function totals(items){return items.reduce((a,x)=>{a.kcal+=x.kcal;a.p+=x.p;a.c+=x.c;a.f+=x.f;return a},{kcal:0,p:0,c:0,f:0})}
+function refreshDashboard(){let t=state.targets,v=totals(dayFoods(today()));[['Calories','kcal',t.calories],['Protein','p',t.protein],['Carbs','c',t.carbs],['Fat','f',t.fat]].forEach(([n,k,target])=>{let val=v[k];let el=document.getElementById('dash'+n);if(el)el.textContent=Math.round(val)+(k==='kcal'?'':' g');let te=document.getElementById('dash'+n+'Target');if(te)te.textContent='of '+target+(k==='kcal'?' kcal':' g');let bar=document.getElementById(k==='kcal'?'calBar':k==='p'?'proteinBar':k==='c'?'carbsBar':'fatBar');if(bar)bar.style.width=Math.min(100,val/target*100)+'%'});document.getElementById('remaining').textContent=Math.max(0,Math.round(t.calories-v.kcal));document.getElementById('mealCount').textContent=dayFoods(today()).length;document.getElementById('dashMacroRows').innerHTML=[['Protein',v.p,t.protein],['Carbs',v.c,t.carbs],['Fat',v.f,t.fat]].map(([n,a,b])=>`<div class="macro-row"><strong>${n}</strong><div class="bar"><i style="width:${Math.min(100,a/b*100)}%"></i></div><small>${Math.round(a)} / ${b}g</small></div>`).join('');let w=state.workouts.find(x=>x.date===today());let dw=document.getElementById('dashWorkout');if(w){let done=w.exercises.filter(e=>e.done).length;dw.className='';dw.innerHTML=`<strong>${esc(w.name)}</strong><p class="muted">${w.focus} · ${done}/${w.exercises.length} exercises complete</p><div class="bar"><i style="width:${w.exercises.length?done/w.exercises.length*100:0}%"></i></div>`}else{dw.className='empty';dw.textContent='No workout planned for today yet.'}}
+function renderExercisePicker(){let q=(document.getElementById('exerciseSearch')?.value||'').toLowerCase(),eq=document.getElementById('equipmentFilter')?.value||'';let list=allExercises().filter(e=>(!eq||e.equipment===eq)&&(`${e.name} ${e.muscles} ${e.pattern} ${e.equipment}`.toLowerCase().includes(q)));document.getElementById('exercisePicker').innerHTML=list.map(e=>`<div class="exercise-result"><div><strong>${esc(e.name)}</strong><small>${e.equipment} · ${e.muscles}</small></div><button class="btn small secondary" onclick="addExercise(${e.id})">Add</button></div>`).join('')||'<div class="empty">No matching exercises.</div>'}
+function addExercise(id){let e=exercises.find(x=>x.id===id);draft.push({...e,sets:3,reps:10,weight:'',rpe:7,done:false});renderDraft()}
+function renderDraft(){let el=document.getElementById('plannedExercises');if(!draft.length){el.className='empty';el.textContent='Start by adding exercises from the library.';return}el.className='';el.innerHTML=draft.map((e,i)=>`<div class="card" style="padding:12px;margin:8px 0;box-shadow:none"><div class="row"><strong>${esc(e.name)}</strong><button class="btn danger small" style="flex:0 0 auto" onclick="removeDraft(${i})">Remove</button></div><div class="row"><div class="field"><label>Sets</label><input type="number" min="1" value="${e.sets}" onchange="draft[${i}].sets=+this.value"></div><div class="field"><label>Reps</label><input value="${esc(e.reps)}" onchange="draft[${i}].reps=this.value"></div><div class="field"><label>Weight (kg)</label><input type="number" step=".5" value="${e.weight}" placeholder="BW" onchange="draft[${i}].weight=this.value"></div><div class="field"><label>Target RPE</label><select onchange="draft[${i}].rpe=+this.value">${[5,6,7,8,9,10].map(n=>`<option ${n===+e.rpe?'selected':''}>${n}</option>`).join('')}</select></div></div></div>`).join('')}
+function removeDraft(i){draft.splice(i,1);renderDraft()}
+function newWorkout(){draft=[];document.getElementById('workoutName').value='';document.getElementById('workoutDate').value=today();renderDraft()}
+function clearWorkout(){draft=[];renderDraft()}
+function saveWorkout(){let name=document.getElementById('workoutName').value.trim()||'Training session',date=document.getElementById('workoutDate').value||today();if(!draft.length){alert('Add at least one exercise first.');return}let w={id:Date.now(),name,date,focus:document.getElementById('workoutFocus').value,exercises:draft.map(e=>({...e})),private:true};privateLibrary.workouts.unshift(w);savePrivateLibrary();draft=[];renderDraft();renderSavedWorkouts();renderTrackerTemplates();alert('Private workout template saved.')}
+function renderSavedWorkouts(){let el=document.getElementById('savedWorkouts');let list=allWorkoutTemplates();if(!list.length){el.className='empty';el.textContent='No saved workouts yet.';renderProgramWorkoutOptions();return}el.className='';el.innerHTML=list.slice(0,40).map(w=>`<div class="item"><div><strong>${esc(w.name)}</strong><small class="muted">${w.date||'Reusable template'} · ${w.exercises.length} exercises · ${esc(w.focus||'Custom')}</small></div><div class="actions"><button class="btn small secondary" onclick="loadWorkout(${w.id})">Open</button><button class="btn small danger" onclick="deleteWorkout(${w.id})">Delete</button></div></div>`).join('');renderProgramWorkoutOptions()}
+function loadWorkout(id){let w=allWorkoutTemplates().find(x=>x.id===id);if(!w)return;draft=w.exercises.map(x=>({...x}));document.getElementById('workoutName').value=w.name;document.getElementById('workoutDate').value=w.date||today();document.getElementById('workoutFocus').value=w.focus||'General fitness';renderDraft();window.scrollTo({top:0,behavior:'smooth'})}
+function deleteWorkout(id){if(confirm('Delete this private workout template?')){privateLibrary.workouts=privateLibrary.workouts.filter(x=>x.id!==id);state.workouts=state.workouts.filter(x=>x.id!==id);savePrivateLibrary();persist();renderSavedWorkouts();renderTrackerTemplates()}}
+function renderFoodPicker(){let q=(document.getElementById('foodSearch')?.value||'').toLowerCase();let list=allFoods().filter(f=>f.name.toLowerCase().includes(q)).slice(0,30);document.getElementById('foodPicker').innerHTML=list.map(f=>`<div class="food-result"><div><strong>${esc(f.name)}</strong><small>${f.kcal} kcal · P ${f.p}g · C ${f.c}g · F ${f.f}g / 100g</small></div><button class="btn small secondary" onclick="selectFood(${f.id})">Select</button></div>`).join('')||'<div class="empty">No matching foods.</div>'}
+function selectFood(id){selectedFood=allFoods().find(f=>f.id===id);document.getElementById('selectedFood').textContent=selectedFood.name+' selected · nutrition per 100 g';}
+function addFood(){if(!selectedFood){alert('Select a food first.');return}let grams=+document.getElementById('foodGrams').value;if(!(grams>0)){alert('Enter a portion greater than zero.');return}let ratio=grams/100,item={id:Date.now(),foodId:selectedFood.id,name:selectedFood.name,meal:document.getElementById('foodMeal').value,grams,kcal:fmt(selectedFood.kcal*ratio),p:fmt(selectedFood.p*ratio),c:fmt(selectedFood.c*ratio),f:fmt(selectedFood.f*ratio)};let date=document.getElementById('diaryDate').value||today();state.diary[date]=state.diary[date]||[];state.diary[date].push(item);persist();renderNutrition();selectedFood=null;document.getElementById('selectedFood').textContent='Food added. Choose another food to continue.'}
+function saveCustomFood(){let name=document.getElementById('customFoodName').value.trim(),kcal=+document.getElementById('customFoodKcal').value,p=+document.getElementById('customFoodP').value,c=+document.getElementById('customFoodC').value,f=+document.getElementById('customFoodF').value;if(!name||[kcal,p,c,f].some(x=>!Number.isFinite(x)||x<0)){alert('Enter a name and valid nutrition values.');return}privateLibrary.foods.unshift({id:Date.now(),name,kcal,p,c,f,category:'My foods',custom:true});savePrivateLibrary();renderFoodPicker();renderLibrary();document.getElementById('customFoodName').value='';['customFoodKcal','customFoodP','customFoodC','customFoodF'].forEach(id=>document.getElementById(id).value='');alert('Food saved to your private library.')}
+function saveMealFromToday(){let date=document.getElementById('diaryDate').value||today(),items=dayFoods(date);let name=document.getElementById('saveMealName').value.trim();if(!name||!items.length){alert('Enter a meal name and log at least one food for this date.');return}privateLibrary.meals.unshift({id:Date.now(),name,items:items.map(x=>({...x,id:Date.now()+Math.random()})),createdAt:today()});savePrivateLibrary();renderSavedMeals();document.getElementById('saveMealName').value='';alert('Meal saved to your private library.')}
+function renderSavedMeals(){let el=document.getElementById('savedMeals');if(!el)return;if(!privateLibrary.meals.length){el.className='empty';el.textContent='Save a meal to reuse it here.';return}el.className='';el.innerHTML=privateLibrary.meals.map(m=>{let t=totals(m.items);return `<div class="item"><div><strong>${esc(m.name)}</strong><small class="muted">${m.items.length} foods · ${Math.round(t.kcal)} kcal · P ${fmt(t.p)}g · C ${fmt(t.c)}g · F ${fmt(t.f)}g</small></div><div class="actions"><button class="btn small secondary" onclick="logSavedMeal(${m.id})">Add to diary</button><button class="btn small danger" onclick="deleteSavedMeal(${m.id})">Delete</button></div></div>`}).join('')}
+function logSavedMeal(id){let m=privateLibrary.meals.find(x=>x.id===id);if(!m)return;let date=document.getElementById('diaryDate').value||today(),meal=document.getElementById('foodMeal').value;state.diary[date]=state.diary[date]||[];m.items.forEach(x=>state.diary[date].push({...x,id:Date.now()+Math.random(),meal,sourceMeal:m.name}));persist();renderNutrition();alert('Saved meal added to your diary.')}
+function deleteSavedMeal(id){if(confirm('Delete this saved meal?')){privateLibrary.meals=privateLibrary.meals.filter(x=>x.id!==id);savePrivateLibrary();renderSavedMeals()}}
+function renderNutrition(){let date=document.getElementById('diaryDate').value||today(),items=dayFoods(date),t=totals(items),targets=state.targets;document.getElementById('nutritionCalories').textContent=Math.round(t.kcal)+' kcal';document.getElementById('nutritionCalTarget').textContent='Target: '+targets.calories+' kcal';document.getElementById('nutritionMacroRows').innerHTML=[['Protein',t.p,targets.protein],['Carbs',t.c,targets.carbs],['Fat',t.f,targets.fat]].map(([n,a,b])=>`<div class="macro-row"><strong>${n}</strong><div class="bar"><i style="width:${Math.min(100,a/b*100)}%"></i></div><small>${fmt(a)} / ${b}g</small></div>`).join('');let el=document.getElementById('foodDiary');if(!items.length){el.className='empty';el.textContent='No food logged for this date.';return}el.className='';el.innerHTML=['Breakfast','Lunch','Dinner','Snack'].map(meal=>{let group=items.filter(x=>x.meal===meal);if(!group.length)return '';return `<div class="meal"><h4>${meal}<span class="muted">${Math.round(totals(group).kcal)} kcal</span></h4>${group.map(x=>`<div class="item"><div><strong>${esc(x.name)}</strong><small class="muted">${x.grams} g · ${Math.round(x.kcal)} kcal · P ${x.p}g · C ${x.c}g · F ${x.f}g</small></div><button class="btn danger small" onclick="removeFood('${date}',${x.id})">Remove</button></div>`).join('')}</div>`}).join('')}
+function removeFood(date,id){state.diary[date]=dayFoods(date).filter(x=>x.id!==id);persist();renderNutrition()}
+function calculateMacros(){let age=+document.getElementById('age').value,h=+document.getElementById('height').value,enteredWeight=+document.getElementById('weight').value,weightUnit=document.getElementById('calcWeightUnit').value,w=weightUnit==='lb'?enteredWeight/2.2046226218:enteredWeight,sex=document.getElementById('sex').value,act=+document.getElementById('activity').value,goal=+document.getElementById('goal').value,pf=+document.getElementById('proteinFactor').value;if(!(age>=18&&h>0&&w>0&&pf>0)){alert('Enter valid age, height, weight and protein factor.');return}let bmr=10*w+6.25*h-5*age+(sex==='male'?5:-161),tdee=bmr*act,cal=Math.max(1200,Math.round((tdee+goal)/50)*50),p=Math.round(w*pf),fat=Math.round(w*.8),c=Math.max(0,Math.round((cal-p*4-fat*9)/4));calc={bmr:Math.round(bmr),tdee:Math.round(tdee),calories:cal,protein:p,carbs:c,fat,weightUnit};document.getElementById('calcResults').className='';document.getElementById('calcResults').innerHTML=`<div class="muted">Estimated BMR</div><div class="metric">${calc.bmr} kcal</div><div class="muted">Estimated maintenance (TDEE)</div><div class="metric">${calc.tdee} kcal</div><hr style="border:0;border-top:1px solid var(--line);margin:15px 0"><div class="muted">Suggested daily target</div><div class="metric">${cal.toLocaleString()} kcal</div><div class="macro-row"><strong>Protein</strong><div class="bar"><i style="width:100%"></i></div><small>${p} g</small></div><div class="macro-row"><strong>Carbs</strong><div class="bar"><i style="width:100%;background:#477fa9"></i></div><small>${c} g</small></div><div class="macro-row"><strong>Fat</strong><div class="bar"><i style="width:100%;background:#c48a42"></i></div><small>${fat} g</small></div>`}
+function applyTargets(){if(!calc){alert('Calculate your targets first.');return}state.targets={calories:calc.calories,protein:calc.protein,carbs:calc.carbs,fat:calc.fat};persist();alert('Targets applied.');}
+function loadSettings(){['Calories','Protein','Carbs','Fat'].forEach(k=>document.getElementById('target'+k).value=state.targets[k.toLowerCase()])}
+function saveTargets(){let t={calories:+targetCalories.value,protein:+targetProtein.value,carbs:+targetCarbs.value,fat:+targetFat.value};if(Object.values(t).some(x=>!Number.isFinite(x)||x<=0)){alert('All targets must be greater than zero.');return}state.targets=t;persist();alert('Targets saved.')}
+function saveCustomExercise(){let name=document.getElementById('customExerciseName').value.trim(),equipment=document.getElementById('customExerciseEquipment').value.trim()||'Other',muscles=document.getElementById('customExerciseMuscles').value.trim()||'Not specified',pattern=document.getElementById('customExercisePattern').value.trim()||'Other';if(!name){alert('Enter an exercise name.');return}privateLibrary.exercises.unshift({id:Date.now(),name,equipment,muscles,pattern,custom:true});savePrivateLibrary();renderExercisePicker();renderLibrary();['customExerciseName','customExerciseEquipment','customExerciseMuscles','customExercisePattern'].forEach(id=>document.getElementById(id).value='');alert('Exercise saved to your private library.')}
+function renderProgramWorkoutOptions(){let sel=document.getElementById('programWorkoutSelect');if(!sel)return;let prior=sel.value;sel.innerHTML='<option value="">Choose workout template</option>'+allWorkoutTemplates().map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join('');if(prior)sel.value=prior}
+function addProgramDay(){let workoutId=+document.getElementById('programWorkoutSelect').value,workout=allWorkoutTemplates().find(w=>w.id===workoutId),dayName=document.getElementById('programDayName').value.trim()||('Day '+(programDraftDays.length+1));if(!workout){alert('Choose a saved workout template first.');return}programDraftDays.push({dayName,workoutId,workoutName:workout.name});document.getElementById('programDraft').textContent=programDraftDays.map((d,i)=>(i+1)+'. '+d.dayName+' · '+d.workoutName).join('  |  ');document.getElementById('programDayName').value=''}
+function saveProgram(){let name=document.getElementById('programName').value.trim(),weeks=+document.getElementById('programWeeks').value;if(!name||weeks<1||!programDraftDays.length){alert('Enter a program name, number of weeks and at least one training day.');return}privateLibrary.programs.unshift({id:Date.now(),name,weeks,days:programDraftDays.map(x=>({...x})),createdAt:today()});programDraftDays=[];document.getElementById('programDraft').textContent='Add saved workout templates to build your weekly schedule.';savePrivateLibrary();renderPrograms();document.getElementById('programName').value='';alert('Private training program saved.')}
+function renderPrograms(){let el=document.getElementById('savedPrograms');if(!el)return;if(!privateLibrary.programs.length){el.innerHTML='<div class="empty">No programs saved yet.</div>';return}el.innerHTML='<h4>My programs</h4>'+privateLibrary.programs.map(p=>`<div class="item"><div><strong>${esc(p.name)}</strong><small class="muted">${p.weeks} weeks · ${p.days.length} training days per week · ${p.days.map(d=>esc(d.dayName)).join(', ')}</small></div><button class="btn small danger" onclick="deleteProgram(${p.id})">Delete</button></div>`).join('')}
+function deleteProgram(id){if(confirm('Delete this private program?')){privateLibrary.programs=privateLibrary.programs.filter(p=>p.id!==id);savePrivateLibrary();renderPrograms()}}
+function renderLibrary(){let qe=(document.getElementById('libraryExerciseSearch')?.value||'').toLowerCase(),qf=(document.getElementById('libraryFoodSearch')?.value||'').toLowerCase();document.getElementById('exerciseCount').textContent=allExercises().length+' exercises';document.getElementById('foodCount').textContent=allFoods().length+' foods';document.getElementById('libraryExercises').innerHTML=allExercises().filter(e=>(e.name+' '+e.equipment+' '+e.muscles).toLowerCase().includes(qe)).map(e=>`<div class="item"><div><strong>${esc(e.name)}</strong><small class="muted">${e.equipment} · ${e.muscles}</small></div><span class="tag">${e.pattern}</span></div>`).join('');document.getElementById('libraryFoods').innerHTML=allFoods().filter(f=>f.name.toLowerCase().includes(qf)).map(f=>`<div class="item"><div><strong>${esc(f.name)}</strong><small class="muted">${f.kcal} kcal · P ${f.p} · C ${f.c} · F ${f.f} per 100g</small></div><span class="tag">${f.category}</span></div>`).join('')}
+function addWeight(){let d=document.getElementById('weightDate').value||today(),entered=+document.getElementById('weightEntry').value,unit=document.getElementById('progressWeightUnit').value,w=unit==='lb'?entered/2.2046226218:entered;if(!(w>0)){alert('Enter a valid weight.');return}state.weights=state.weights.filter(x=>x.date!==d);state.weights.push({date:d,weight:w,unit});state.weights.sort((a,b)=>a.date.localeCompare(b.date));persist();renderProgress();document.getElementById('weightEntry').value=''}
+function renderProgress(){let weights=state.weights,chart=document.getElementById('weightChart'),displayUnit=document.getElementById('progressWeightUnit').value;if(!weights.length){chart.innerHTML='';document.getElementById('weightHistory').innerHTML='<p class="muted">No check-ins recorded yet.</p>'}else{let last=weights.slice(-10),vals=last.map(x=>displayUnit==='lb'?x.weight*2.2046226218:x.weight),min=Math.min(...vals),max=Math.max(...vals),range=Math.max(1,max-min);chart.innerHTML=last.map((x,i)=>`<div class="col" title="${fmt(vals[i])} ${displayUnit}" style="height:${25+(vals[i]-min)/range*85}px"><span>${x.date.slice(5)}</span></div>`).join('');document.getElementById('weightHistory').innerHTML=weights.slice().reverse().slice(0,8).map(x=>`<div class="item"><span>${x.date}</span><strong>${fmt(displayUnit==='lb'?x.weight*2.2046226218:x.weight)} ${displayUnit}</strong></div>`).join('')}let hist=document.getElementById('trainingHistory');if(!state.workouts.length){hist.className='empty';hist.textContent='Complete and save workouts to build your history.'}else{hist.className='';hist.innerHTML=state.workouts.slice(0,15).map(w=>`<div class="item"><div><strong>${esc(w.name)}</strong><small class="muted">${w.date} · ${w.focus}</small></div><span class="pill">${w.exercises.length} exercises</span></div>`).join('')}}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='form-and-fuel-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(ev){let file=ev.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.targets||!d.diary||!d.workouts)throw Error();state={...structuredClone(defaults),...d};persist();loadSettings();alert('Backup imported.')}catch(e){alert('That file does not look like a valid Form & Fuel backup.')}};r.readAsText(file)}
+function resetData(){if(confirm('This permanently clears all Form & Fuel data saved in this browser. Export a backup first if needed. Continue?')){localStorage.removeItem('formFuelData');state=structuredClone(defaults);persist();renderNutrition();renderSavedWorkouts();renderProgress();loadSettings();alert('App data reset.')}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+document.getElementById('workoutDate').value=today();document.getElementById('diaryDate').value=today();document.getElementById('weightDate').value=today();renderExercisePicker();renderFoodPicker();renderDraft();renderSavedWorkouts();renderSavedMeals();renderPrograms();refreshDashboard();
+</script>
+<script>
+/* FORM & FUEL: Supabase authentication, per-user cloud sync and workout progression */
+let sbClient = null;
+let currentUser = null;
+loadPrivateLibraryLocal();
+let activeSession = null;
+let trackerUnit = 'kg';
+let coachSelectedAthlete = null;
+let cloudSaveTimer = null;
+
+function ensureStateShape(){
+  state = {...structuredClone(defaults), ...state};
+  state.targets = {...defaults.targets, ...(state.targets||{})};
+  state.diary = state.diary || {};
+  state.workouts = state.workouts || [];
+  state.weights = state.weights || [];
+  state.trainingSessions = state.trainingSessions || [];
+  state.profile = {...defaults.profile, ...(state.profile||{})};
+  return state;
+}
+ensureStateShape();
+
+function showAuthPanel(message){
+  const overlay=document.getElementById('authOverlay');
+  if(overlay) overlay.style.display='flex';
+  if(message) document.getElementById('authMessage').textContent=message;
+}
+function hideAuthPanel(){document.getElementById('authOverlay').style.display='none'}
+function authMessage(msg){document.getElementById('authMessage').textContent=msg}
+function continueOffline(){
+  hideAuthPanel();
+  setCloudStatus('Offline mode. Data is saved only in this browser on this device.');
+}
+function setCloudStatus(msg){
+  const el=document.getElementById('cloudStatus');
+  if(el) el.textContent=msg;
+}
+function saveSupabaseConfig(){
+  const url=document.getElementById('sbUrl').value.trim();
+  const key=document.getElementById('sbKey').value.trim();
+  if(!url || !key){alert('Enter your Supabase project URL and anon public key.');return}
+  localStorage.setItem('formFuelSupabaseUrl',url);
+  localStorage.setItem('formFuelSupabaseKey',key);
+  initSupabase();
+}
+function initSupabase(){
+  const url=localStorage.getItem('formFuelSupabaseUrl')||'';
+  const key=localStorage.getItem('formFuelSupabaseKey')||'';
+  if(document.getElementById('sbUrl')) document.getElementById('sbUrl').value=url;
+  if(document.getElementById('sbKey')) document.getElementById('sbKey').value=key;
+  if(!url || !key || !window.supabase){setCloudStatus('Supabase is not configured yet.');return}
+  sbClient=window.supabase.createClient(url,key);
+  sbClient.auth.getSession().then(({data,error})=>{
+    if(error){setCloudStatus('Supabase connection error: '+error.message);return}
+    if(data.session) onSignedIn(data.session.user);
+    else {setCloudStatus('Supabase connected. Sign in or create an account.');showAuthPanel('Supabase connected. Sign in or create your account.')}
+  });
+  sbClient.auth.onAuthStateChange((event,session)=>{
+    if(event==='SIGNED_IN' && session?.user) onSignedIn(session.user);
+    if(event==='SIGNED_OUT'){currentUser=null;state=structuredClone(defaults);privateLibrary={foods:[],meals:[],exercises:[],workouts:[],programs:[]};ensureStateShape();activeSession=null;persistLocalOnly();showAuthPanel('You have signed out.')}
+  });
+}
+async function signIn(){
+  if(!sbClient){authMessage('Connect your Supabase project first in Settings & data.');return}
+  const email=document.getElementById('authEmail').value.trim();
+  const password=document.getElementById('authPassword').value;
+  const {data,error}=await sbClient.auth.signInWithPassword({email,password});
+  if(error){authMessage(error.message);return}
+  if(data.user) await onSignedIn(data.user);
+}
+async function signUp(){
+  if(!sbClient){authMessage('Connect your Supabase project first in Settings & data.');return}
+  const email=document.getElementById('authEmail').value.trim();
+  const password=document.getElementById('authPassword').value;
+  const role=document.getElementById('authRole').value;
+  if(password.length<8){authMessage('Use a password with at least 8 characters.');return}
+  const {data,error}=await sbClient.auth.signUp({email,password,options:{data:{role}}});
+  if(error){authMessage(error.message);return}
+  if(data.session && data.user){await onSignedIn(data.user)}
+  else authMessage('Account created. Check your email to confirm your address, then return here and sign in.');
+}
+async function signOut(){
+  if(sbClient && currentUser) await sbClient.auth.signOut();
+}
+async function onSignedIn(user){
+  if(!sbClient || !user) return;
+  currentUser=user;
+  hideAuthPanel();
+  setCloudStatus('Signed in as '+user.email+'. Loading your cloud data…');
+  const {data:profile,error:profileErr}=await sbClient.from('profiles').select('*').eq('id',user.id).maybeSingle();
+  if(profileErr){setCloudStatus('Profile setup is incomplete. Run the supplied Supabase SQL setup file. '+profileErr.message);return}
+  const role=profile?.role || user.user_metadata?.role || 'athlete';
+  if(document.getElementById('accountRole')) document.getElementById('accountRole').value=role;
+  if(document.getElementById('accountUserId')) document.getElementById('accountUserId').value=user.id;
+  const {data,error}=await sbClient.from('user_app_data').select('data').eq('user_id',user.id).maybeSingle();
+  if(error){setCloudStatus('Could not load cloud data: '+error.message);return}
+  if(data?.data){
+    state={...structuredClone(defaults),...data.data};
+    ensureStateShape();
+  }else{
+    ensureStateShape();
+    await sbClient.from('user_app_data').upsert({user_id:user.id,data:state},{onConflict:'user_id'});
+  }
+  const {data:privateData,error:privateError}=await sbClient.from('user_private_library').select('data').eq('user_id',user.id).maybeSingle();
+  privateLibrary={foods:[],meals:[],exercises:[],workouts:[],programs:[]};
+  if(privateError){setCloudStatus('Account loaded, but private library setup is incomplete. Run the new private library SQL migration. '+privateError.message);}
+  else {if(privateData?.data)privateLibrary={...privateLibrary,...privateData.data};setCloudStatus('Cloud sync active · '+user.email+' · '+role);}
+  localStorage.setItem(privateLibraryKey(),JSON.stringify(privateLibrary));
+  activeSession=null;
+  hideAuthPanel();
+  updateAuthControls(role);
+  refreshDashboard();renderNutrition();renderSavedMeals();renderPrograms();renderSavedWorkouts();renderProgress();renderExercisePicker();renderRecentSessions();renderTrackerTemplates();renderLibrary();
+}
+function updateAuthControls(role){
+  const nav=document.getElementById('coachNav');
+  if(nav) nav.classList.toggle('hidden',role!=='coach');
+  const top=document.querySelector('.top');
+  let status=document.getElementById('accountStatus');
+  if(!status && top){
+    status=document.createElement('div');status.id='accountStatus';status.style.cssText='text-align:right;min-width:150px';
+    top.appendChild(status);
+  }
+  if(status) status.innerHTML=currentUser?`<strong>${esc(currentUser.email)}</strong><br><button class="btn small secondary" onclick="signOut()">Sign out</button>`:'<small>Offline mode</small>';
+}
+function persistLocalOnly(){localStorage.setItem('formFuelData',JSON.stringify(state));refreshDashboard()}
+function persist(){
+  ensureStateShape();
+  localStorage.setItem('formFuelData',JSON.stringify(state));
+  refreshDashboard();
+  if(currentUser && sbClient){
+    clearTimeout(cloudSaveTimer);
+    cloudSaveTimer=setTimeout(async()=>{
+      const {error}=await sbClient.from('user_app_data').upsert({user_id:currentUser.id,data:state,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+      if(error) setCloudStatus('Local save complete. Cloud sync error: '+error.message);
+      else setCloudStatus('Cloud sync active · last saved '+new Date().toLocaleTimeString());
+    },500);
+  }
+}
+function setTrackerUnits(unit){trackerUnit=unit;renderActiveWorkout()}
+function kgToDisplay(kg){return trackerUnit==='lb'?kg*2.2046226218:kg}
+function displayToKg(value){return trackerUnit==='lb'?value/2.2046226218:value}
+function roundLoad(kg){
+  const increment=trackerUnit==='lb'?2.5/2.2046226218:1.25;
+  return Math.round(kg/increment)*increment;
+}
+function rpeRir(rpe){return ({6:4,7:3,8:2,9:1,10:0})[Math.round(+rpe)] ?? 2}
+function estimateOneRepMax(weightKg,reps,rpe){
+  const effectiveReps=Math.max(1,Math.min(15,+reps+rpeRir(rpe)));
+  return weightKg*(1+effectiveReps/30);
+}
+function exerciseHistory(exerciseId,exerciseName){
+  const records=[];
+  (state.trainingSessions||[]).forEach(session=>(session.exercises||[]).forEach(ex=>{
+    if((ex.exerciseId===exerciseId || (!exerciseId && ex.name===exerciseName))){
+      (ex.sets||[]).filter(s=>s.done && +s.weightKg>0 && +s.reps>0 && +s.rpe>=6 && +s.rpe<=10)
+      .forEach(s=>records.push({date:session.date,e1rm:estimateOneRepMax(+s.weightKg,+s.reps,+s.rpe),weightKg:+s.weightKg,reps:+s.reps,rpe:+s.rpe}));
+    }
+  }));
+  return records.sort((a,b)=>a.date.localeCompare(b.date));
+}
+function suggestedWeight(exercise,unit){
+  const hist=exerciseHistory(exercise.id,exercise.name);
+  if(!hist.length) return null;
+  const cutoff=new Date();cutoff.setDate(cutoff.getDate()-120);
+  const recent=hist.filter(x=>new Date(x.date+'T00:00:00')>=cutoff);
+  const usable=recent.length?recent:hist.slice(-5);
+  const e1rm=Math.max(...usable.map(x=>x.e1rm));
+  const reps=+(exercise.reps||8);
+  const targetRpe=+(exercise.rpe||8);
+  const estimated= e1rm/(1+(Math.max(1,Math.min(15,reps+rpeRir(targetRpe)))/30));
+  const display=unit==='lb'?estimated*2.2046226218:estimated;
+  const step=unit==='lb'?2.5:1.25;
+  return {weight:Math.max(0,Math.round(display/step)*step),e1rm:e1rm*(unit==='lb'?2.2046226218:1),count:hist.length};
+}
+function renderTrackerTemplates(){
+  const sel=document.getElementById('trackerTemplate');if(!sel)return;
+  const prior=sel.value;
+  sel.innerHTML='<option value="">Choose a saved workout…</option>'+allWorkoutTemplates().map(w=>`<option value="${w.id}">${esc(w.name)} · ${w.date}</option>`).join('');
+  if(prior)sel.value=prior;
+  renderRecentSessions();
+}
+function beginWorkout(){
+  const id=+document.getElementById('trackerTemplate').value;
+  const template=allWorkoutTemplates().find(w=>w.id===id);
+  if(!template){alert('Choose a saved workout first.');return}
+  const unit=document.getElementById('trackerUnits').value||'kg';trackerUnit=unit;
+  activeSession={id:Date.now(),templateId:template.id,name:template.name,date:today(),unit,
+    exercises:template.exercises.map(ex=>({exerciseId:ex.id,name:ex.name,reps:ex.reps,equipment:ex.equipment,sets:Array.from({length:Math.max(1,+ex.sets||1)},(_,i)=>{
+      const sug=suggestedWeight(ex,unit);
+      const base=+ex.weight>0?+ex.weight:null;
+      const initial=base?(unit==='lb'?base*2.2046226218:base):(sug?.weight??'');
+      return {setNumber:i+1,weightDisplay:initial,weightKg:initial!==''?displayToKg(+initial):null,reps:+ex.reps||8,rpe:+ex.rpe||8,done:false};
+    })}))};
+  renderActiveWorkout();
+}
+function renderActiveWorkout(){
+  const el=document.getElementById('activeWorkout');if(!el)return;
+  const summary=document.getElementById('activeSessionSummary');
+  if(!activeSession){summary.className='empty';summary.textContent='Choose a saved workout to begin.';el.innerHTML='';return}
+  const total=activeSession.exercises.reduce((a,e)=>a+e.sets.length,0);
+  const done=activeSession.exercises.reduce((a,e)=>a+e.sets.filter(s=>s.done).length,0);
+  summary.className='';
+  summary.innerHTML=`<strong>${esc(activeSession.name)}</strong><p class="muted">${activeSession.date} · ${done}/${total} sets completed</p><div class="bar"><i style="width:${total?done/total*100:0}%"></i></div>`;
+  el.innerHTML=activeSession.exercises.map((ex,ei)=>{
+    const original=allWorkoutTemplates().find(w=>w.id===activeSession.templateId)?.exercises.find(x=>x.id===ex.exerciseId) || {id:ex.exerciseId,name:ex.name,reps:ex.reps,rpe:8};
+    const sug=suggestedWeight(original,trackerUnit);
+    return `<div class="card"><h3>${esc(ex.name)}</h3><div class="muted">Target ${ex.sets.length} sets · ${ex.reps} reps · RPE ${original.rpe||8}</div>
+    ${sug?`<div class="notice">Suggested working weight: <strong>${fmt(sug.weight)} ${trackerUnit}</strong> · estimated 1RM ${fmt(sug.e1rm)} ${trackerUnit} · based on ${sug.count} logged set(s).</div>`:'<div class="notice">No previous performance data for this exercise yet. Enter a sensible starting weight; recommendations will improve as you log sessions.</div>'}
+    <div class="tablewrap"><table style="min-width:610px"><thead><tr><th>Set</th><th>Weight (${trackerUnit})</th><th>Reps</th><th>Actual RPE</th><th>Est. 1RM</th><th>Done</th></tr></thead><tbody>
+    ${ex.sets.map((s,si)=>`<tr>
+      <td>${si+1}</td>
+      <td><input type="number" min="0" step="${trackerUnit==='kg'?'.5':'1'}" value="${s.weightDisplay??''}" onchange="updateSessionSet(${ei},${si},'weightDisplay',this.value)"></td>
+      <td><input type="number" min="1" max="30" value="${s.reps}" onchange="updateSessionSet(${ei},${si},'reps',this.value)"></td>
+      <td><select onchange="updateSessionSet(${ei},${si},'rpe',this.value)">${[6,7,8,9,10].map(n=>`<option value="${n}" ${+s.rpe===n?'selected':''}>${n}</option>`).join('')}</select></td>
+      <td>${s.done&&s.weightKg?fmt(estimateOneRepMax(s.weightKg,s.reps,s.rpe)*(trackerUnit==='lb'?2.2046226218:1))+' '+trackerUnit:'—'}</td>
+      <td><input class="check" type="checkbox" ${s.done?'checked':''} onchange="updateSessionSet(${ei},${si},'done',this.checked)"></td>
+    </tr>`).join('')}</tbody></table></div></div>`;
+  }).join('');
+}
+function updateSessionSet(ei,si,key,value){
+  if(!activeSession)return;
+  const s=activeSession.exercises[ei].sets[si];
+  if(key==='weightDisplay'){s.weightDisplay=value;s.weightKg=value===''?null:displayToKg(+value)}
+  else if(key==='done')s.done=!!value;
+  else s[key]=+value;
+  renderActiveWorkout();
+  if(key==='done' && s.done){
+    const ex=activeSession.exercises[ei];
+    const e1rm=estimateOneRepMax(s.weightKg,s.reps,s.rpe);
+    setCloudStatus(`Set recorded · estimated 1RM ${fmt(e1rm*(trackerUnit==='lb'?2.2046226218:1))} ${trackerUnit}`);
+  }
+}
+function finishWorkout(){
+  if(!activeSession){alert('There is no active workout.');return}
+  const count=activeSession.exercises.reduce((a,e)=>a+e.sets.filter(s=>s.done).length,0);
+  if(!count){alert('Complete at least one set before saving this session.');return}
+  activeSession.completedAt=new Date().toISOString();
+  state.trainingSessions=state.trainingSessions||[];
+  state.trainingSessions.unshift(activeSession);
+  const template=allWorkoutTemplates().find(w=>w.id===activeSession.templateId);
+  if(template){template.lastCompleted=today();if(privateLibrary.workouts.some(w=>w.id===template.id))savePrivateLibrary();}
+  activeSession=null;
+  persist();renderActiveWorkout();renderRecentSessions();renderProgress();
+  alert('Workout saved. Your next weight recommendations have been updated.');
+}
+function discardWorkoutSession(){
+  if(!activeSession)return;
+  if(confirm('Discard this in progress workout?')){activeSession=null;renderActiveWorkout()}
+}
+function renderRecentSessions(){
+  const el=document.getElementById('recentSessions');if(!el)return;
+  const sessions=(state.trainingSessions||[]).slice(0,10);
+  if(!sessions.length){el.className='empty';el.textContent='Completed workouts will appear here.';return}
+  el.className='';
+  el.innerHTML=sessions.map(s=>{
+    const sets=s.exercises.reduce((a,e)=>a+e.sets.filter(x=>x.done).length,0);
+    return `<div class="item"><div><strong>${esc(s.name)}</strong><small class="muted">${s.date} · ${sets} completed sets</small></div><span class="pill green">Saved</span></div>`;
+  }).join('');
+}
+function renderProgress(){
+  const weights=state.weights||[],chart=document.getElementById('weightChart'),displayUnit=document.getElementById('progressWeightUnit')?.value||'kg';
+  if(chart){
+    if(!weights.length){chart.innerHTML='';document.getElementById('weightHistory').innerHTML='<p class="muted">No check-ins recorded yet.</p>'}
+    else{let last=weights.slice(-10),vals=last.map(x=>displayUnit==='lb'?x.weight*2.2046226218:x.weight),min=Math.min(...vals),max=Math.max(...vals),range=Math.max(1,max-min);chart.innerHTML=last.map((x,i)=>`<div class="col" title="${fmt(vals[i])} ${displayUnit}" style="height:${25+(vals[i]-min)/range*85}px"><span>${x.date.slice(5)}</span></div>`).join('');document.getElementById('weightHistory').innerHTML=weights.slice().reverse().slice(0,8).map(x=>`<div class="item"><span>${x.date}</span><strong>${fmt(displayUnit==='lb'?x.weight*2.2046226218:x.weight)} ${displayUnit}</strong></div>`).join('')}
+  }
+  const hist=document.getElementById('trainingHistory');
+  if(hist){
+    const sessions=state.trainingSessions||[];
+    const legacy=state.workouts||[];
+    const all=sessions.length?sessions:legacy;
+    if(!all.length){hist.className='empty';hist.textContent='Complete and save workouts to build your history.'}
+    else{hist.className='';hist.innerHTML=all.slice(0,15).map(w=>`<div class="item"><div><strong>${esc(w.name)}</strong><small class="muted">${w.date} · ${w.exercises.length} exercises</small></div><span class="pill">${w.exercises.reduce((a,e)=>a+(e.sets?e.sets.filter(s=>s.done).length:0),0)||w.exercises.length} sets/exercises</span></div>`).join('')}
+  }
+  renderRecentSessions();
+}
+async function connectToCoach(){
+  if(!currentUser || !sbClient){alert('Sign in first.');return}
+  const coachId=document.getElementById('coachIdInput').value.trim();
+  if(!coachId){alert('Paste your coach user ID.');return}
+  const {error}=await sbClient.from('coach_clients').insert({coach_id:coachId,client_id:currentUser.id,status:'active'});
+  if(error){alert('Could not connect: '+error.message);return}
+  alert('You are now connected to your coach.');
+}
+async function loadCoachDashboard(){
+  if(!currentUser || !sbClient)return;
+  const {data:links,error}=await sbClient.from('coach_clients').select('client_id').eq('coach_id',currentUser.id).eq('status','active');
+  const el=document.getElementById('coachAthletes');
+  if(error){el.className='empty';el.textContent='Could not load athletes: '+error.message;return}
+  if(!links?.length){el.className='empty';el.textContent='No athletes connected yet. Ask athletes to paste your user ID in their account settings.';return}
+  const ids=links.map(x=>x.client_id);
+  const {data:profiles, error:profileError}=await sbClient.from('profiles').select('id,email,role').in('id',ids);
+  if(profileError){el.textContent='Could not load athlete profiles: '+profileError.message;return}
+  el.className='';
+  el.innerHTML=(profiles||[]).map(p=>`<div class="item"><div><strong>${esc(p.email||'Athlete')}</strong><small class="muted">${p.id}</small></div><button class="btn small secondary" onclick="viewAthlete('${p.id}')">View progress</button></div>`).join('');
+}
+async function viewAthlete(id){
+  const el=document.getElementById('coachAthleteDetail');
+  const {data,error}=await sbClient.from('user_app_data').select('data').eq('user_id',id).maybeSingle();
+  if(error){el.textContent='Could not load athlete data: '+error.message;return}
+  if(!data?.data){el.textContent='This athlete has not saved any app data yet.';return}
+  const d=data.data;
+  const sessions=d.trainingSessions||[];
+  el.className='';
+  el.innerHTML=`<p><strong>Training sessions:</strong> ${sessions.length}</p>
+  <p><strong>Saved workout templates:</strong> ${(d.workouts||[]).length}</p>
+  <p><strong>Recent sessions</strong></p>
+  ${(sessions.slice(0,10).map(s=>`<div class="item"><div><strong>${esc(s.name)}</strong><small class="muted">${s.date} · ${s.exercises.reduce((a,e)=>a+e.sets.filter(x=>x.done).length,0)} completed sets</small></div></div>`).join('')||'<p class="muted">No completed sessions yet.</p>')}
+  <p class="muted">This view is read only. Athlete nutrition and bodyweight data remain private to their account unless your coaching arrangement includes reviewing those records.</p>`;
+}
+function showPage(id){
+  document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
+  if(id==='dashboard')refreshDashboard();
+  if(id==='nutrition')renderNutrition();
+  if(id==='workouts'){renderExercisePicker();renderSavedWorkouts()}
+  if(id==='tracker'){renderTrackerTemplates();renderActiveWorkout()}
+  if(id==='library')renderLibrary();
+  if(id==='progress')renderProgress();
+  if(id==='settings')loadSettings();
+  if(id==='coach')loadCoachDashboard();
+}
+function addWeight(){
+  let d=document.getElementById('weightDate').value||today(),entered=+document.getElementById('weightEntry').value,unit=document.getElementById('progressWeightUnit').value,w=unit==='lb'?entered/2.2046226218:entered;
+  if(!(w>0)){alert('Enter a valid weight.');return}
+  state.weights=state.weights.filter(x=>x.date!==d);state.weights.push({date:d,weight:w,unit});state.weights.sort((a,b)=>a.date.localeCompare(b.date));persist();renderProgress();document.getElementById('weightEntry').value='';
+}
+function resetData(){
+  if(confirm('This clears the data currently stored in your account and this browser. Export a backup first if needed. Continue?')){
+    state=structuredClone(defaults);ensureStateShape();persist();renderNutrition();renderSavedWorkouts();renderProgress();loadSettings();
+  }
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const url=localStorage.getItem('formFuelSupabaseUrl')||'';
+  const key=localStorage.getItem('formFuelSupabaseKey')||'';
+  if(document.getElementById('sbUrl'))document.getElementById('sbUrl').value=url;
+  if(document.getElementById('sbKey'))document.getElementById('sbKey').value=key;
+  if(document.getElementById('trackerUnits'))document.getElementById('trackerUnits').value=trackerUnit;
+  if(document.getElementById('accountRole'))document.getElementById('accountRole').addEventListener('change',async e=>{
+    if(currentUser && sbClient){
+      const {error}=await sbClient.from('profiles').update({role:e.target.value}).eq('id',currentUser.id);
+      if(error)alert('Could not update role: '+error.message);else updateAuthControls(e.target.value);
+    }
+  });
+  updateAuthControls('athlete');
+  initSupabase();
+  renderTrackerTemplates();renderActiveWorkout();renderRecentSessions();
+});
+</script>
+
+</body></html>
