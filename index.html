@@ -50,7 +50,17 @@
   .metric{font-size:20px}
   .nav button{padding:9px 10px;font-size:12px}
 }
-</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+.barcode-panel{border:1px solid var(--line);border-radius:11px;padding:12px;margin:12px 0;background:#f8fafb}
+.barcode-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.barcode-actions input{flex:1 1 180px;min-width:0;border:1px solid #d8e0e6;border-radius:9px;padding:10px 11px;background:#fff}
+#barcodeReader{width:100%;max-width:440px;margin:12px auto 0;overflow:hidden;border-radius:10px}
+#barcodeReader video{object-fit:cover;border-radius:10px}
+#barcodeResult{margin-top:10px}
+.barcode-product{display:flex;gap:12px;align-items:center}
+.barcode-product img{width:64px;height:64px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px}
+@media(max-width:700px){.barcode-panel{padding:10px}.barcode-actions .btn{flex:1 1 100%}#barcodeReader{max-width:100%}.barcode-product{align-items:flex-start}}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 </head>
 <body>
 <div id="authOverlay" style="position:fixed;inset:0;background:rgba(12,25,35,.72);z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px">
@@ -123,8 +133,15 @@
 </section>
 <section id="nutrition" class="page">
 <div class="heading"><div><h1>Meal diary</h1><div class="sub">Search foods, enter a portion in grams, and let the app total your macros.</div></div><div class="field" style="min-width:160px;margin:0"><label>Diary date</label><input type="date" id="diaryDate" onchange="renderNutrition()"></div></div>
-<div class="grid two"><div class="card"><h3>Add food</h3><div class="field"><label>Search food</label><input id="foodSearch" placeholder="e.g. chicken breast, rice, yogurt" oninput="renderFoodPicker()"></div><div id="foodPicker" style="max-height:270px;overflow:auto"></div>
-<div class="card" style="padding:12px;margin:10px 0;box-shadow:none"><h4 style="margin:0 0 8px">Create your own food</h4><div class="field"><label>Food name</label><input id="customFoodName" placeholder="e.g. My homemade chicken chili"></div><div class="row"><div class="field"><label>Calories per 100 g</label><input id="customFoodKcal" type="number" min="0" step=".1"></div><div class="field"><label>Protein (g)</label><input id="customFoodP" type="number" min="0" step=".1"></div></div><div class="row"><div class="field"><label>Carbs (g)</label><input id="customFoodC" type="number" min="0" step=".1"></div><div class="field"><label>Fat (g)</label><input id="customFoodF" type="number" min="0" step=".1"></div></div><button class="btn secondary" onclick="saveCustomFood()">Save to my foods</button></div>
+<div class="grid two"><div class="card"><h3>Add food</h3>
+<div class="barcode-panel"><strong>Scan a packaged food</strong><p class="muted" style="margin:4px 0 10px">Scan the UPC or EAN barcode on the package, or enter the number manually. Canadian grocery products are included when listed in the database.</p>
+<div class="barcode-actions"><button class="btn" id="startBarcodeScan" onclick="startBarcodeScanner()">Open camera scanner</button><button class="btn secondary hidden" id="stopBarcodeScan" onclick="stopBarcodeScanner()">Stop camera</button></div>
+<div id="barcodeReader" class="hidden"></div>
+<div class="barcode-actions" style="margin-top:9px"><input id="barcodeManual" type="text" inputmode="numeric" autocomplete="off" placeholder="Enter barcode number"><button class="btn secondary" onclick="lookupBarcode(document.getElementById('barcodeManual').value)">Look up</button></div>
+<div id="barcodeStatus" class="muted" role="status" style="margin-top:8px">Camera access requires permission. You can also enter the barcode manually.</div><div id="barcodeResult"></div>
+</div>
+<div class="field"><label>Search food</label><input id="foodSearch" placeholder="e.g. chicken breast, rice, yogurt" oninput="renderFoodPicker()"></div><div id="foodPicker" style="max-height:270px;overflow:auto"></div>
+<div class="card" style="padding:12px;margin:10px 0;box-shadow:none"><h4 style="margin:0 0 8px">Create your own food</h4><div class="field"><label>Food name</label><input id="customFoodName" placeholder="e.g. My homemade chicken chili"></div><div class="row"><div class="field"><label>Calories per 100 g</label><input id="customFoodKcal" type="number" min="0" step=".1"></div><div class="field"><label>Protein (g)</label><input id="customFoodP" type="number" min="0" step=".1"></div></div><div class="row"><div class="field"><label>Carbs (g)</label><input id="customFoodC" type="number" min="0" step=".1"></div><div class="field"><label>Fat (g)</label><input id="customFoodF" type="number" min="0" step=".1"></div></div><div class="field"><label>Barcode (optional)</label><input id="customFoodBarcode" inputmode="numeric" placeholder="Save this barcode for next time"></div><button class="btn secondary" onclick="saveCustomFood()">Save to my foods</button></div>
 <div class="row"><div class="field"><label>Meal</label><select id="foodMeal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select></div><div class="field"><label>Amount (grams)</label><input id="foodGrams" type="number" min="1" value="100"></div></div><div id="selectedFood" class="notice">Choose a food above to add it to your diary.</div><button class="btn" onclick="addFood()">Add to diary</button></div>
 <div class="card"><h3>Daily totals</h3><div class="metric" id="nutritionCalories">0 kcal</div><div class="muted" id="nutritionCalTarget">Target: 2,200 kcal</div><div id="nutritionMacroRows"></div><div class="notice" style="margin-top:15px">Nutrition values are estimates for the listed food state (raw or cooked). Check packaging and use consistent weighing methods for best accuracy.</div></div></div>
 <div class="card" style="margin-top:16px"><h3>Food diary</h3><div id="foodDiary"></div><div class="actions" style="margin-top:12px"><input id="saveMealName" placeholder="Name this meal" style="max-width:260px"><button class="btn secondary" onclick="saveMealFromToday()">Save today's foods as a meal</button></div></div>
@@ -196,6 +213,7 @@ const foods=[
 ].map((f,i)=>({id:i+1,name:f[0],kcal:f[1],p:f[2],c:f[3],f:f[4],category:f[5]}));
 const defaults={targets:{calories:2200,protein:180,carbs:220,fat:65},diary:{},workouts:[],weights:[],profile:{weightUnit:'kg'}};
 let state=load(),selectedFood=null,calc=null,draft=[];
+let barcodeScanner=null,barcodeBusy=false,lastScannedProduct=null;
 let privateLibrary={foods:[],meals:[],exercises:[],workouts:[],programs:[]};
 let programDraftDays=[];
 function privateLibraryKey(){return 'formFuelPrivateLibrary_'+(currentUser?.id||'offline')}
@@ -209,7 +227,7 @@ function load(){try{return {...structuredClone(defaults),...JSON.parse(localStor
 function persist(){localStorage.setItem('formFuelData',JSON.stringify(state));refreshDashboard()}
 function today(){return new Date().toISOString().slice(0,10)}
 function fmt(n){return Math.round(n*10)/10}
-function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='dashboard')refreshDashboard();if(id==='nutrition'){renderNutrition();renderSavedMeals()}if(id==='workouts'){renderBuiltInPrograms();renderExercisePicker();renderSavedWorkouts();renderPrograms()}if(id==='library')renderLibrary();if(id==='progress')renderProgress();if(id==='settings')loadSettings()}
+function showPage(id){if(id!=='nutrition'&&barcodeScanner)stopBarcodeScanner();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='dashboard')refreshDashboard();if(id==='nutrition'){renderNutrition();renderSavedMeals()}if(id==='workouts'){renderBuiltInPrograms();renderExercisePicker();renderSavedWorkouts();renderPrograms()}if(id==='library')renderLibrary();if(id==='progress')renderProgress();if(id==='settings')loadSettings()}
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 function dayFoods(date){return state.diary[date]||[]}
 function totals(items){return items.reduce((a,x)=>{a.kcal+=x.kcal;a.p+=x.p;a.c+=x.c;a.f+=x.f;return a},{kcal:0,p:0,c:0,f:0})}
@@ -224,10 +242,82 @@ function saveWorkout(){let name=document.getElementById('workoutName').value.tri
 function renderSavedWorkouts(){let el=document.getElementById('savedWorkouts');let list=[...state.workouts,...privateLibrary.workouts];if(!list.length){el.className='empty';el.textContent='No saved workouts yet.';renderProgramWorkoutOptions();return}el.className='';el.innerHTML=list.slice(0,40).map(w=>`<div class="item"><div><strong>${esc(w.name)}</strong><small class="muted">${w.date||'Reusable template'} · ${w.exercises.length} exercises · ${esc(w.focus||'Custom')}</small></div><div class="actions"><button class="btn small secondary" onclick="loadWorkout(${w.id})">Open</button><button class="btn small danger" onclick="deleteWorkout(${w.id})">Delete</button></div></div>`).join('');renderProgramWorkoutOptions()}
 function loadWorkout(id){let w=allWorkoutTemplates().find(x=>x.id===id);if(!w)return;draft=w.exercises.map(x=>({...x}));document.getElementById('workoutName').value=w.name;document.getElementById('workoutDate').value=w.date||today();document.getElementById('workoutFocus').value=w.focus||'General fitness';renderDraft();window.scrollTo({top:0,behavior:'smooth'})}
 function deleteWorkout(id){if(confirm('Delete this private workout template?')){privateLibrary.workouts=privateLibrary.workouts.filter(x=>x.id!==id);state.workouts=state.workouts.filter(x=>x.id!==id);savePrivateLibrary();persist();renderSavedWorkouts();renderTrackerTemplates()}}
+function barcodeStatus(message,isError=false){const el=document.getElementById('barcodeStatus');if(el){el.textContent=message;el.style.color=isError?'#a33':'var(--muted)'}}
+async function startBarcodeScanner(){
+  const reader=document.getElementById('barcodeReader');
+  if(!window.isSecureContext){barcodeStatus('Camera scanning requires a secure HTTPS connection. Use manual barcode entry instead.',true);return}
+  if(!window.Html5Qrcode){barcodeStatus('The camera scanner could not load. Check your connection or enter the barcode manually.',true);return}
+  if(barcodeScanner){return}
+  reader.classList.remove('hidden');
+  document.getElementById('startBarcodeScan').classList.add('hidden');
+  document.getElementById('stopBarcodeScan').classList.remove('hidden');
+  barcodeStatus('Starting camera. Allow camera access when your browser asks.');
+  try{
+    const formats=[Html5QrcodeSupportedFormats.EAN_13,Html5QrcodeSupportedFormats.EAN_8,Html5QrcodeSupportedFormats.UPC_A,Html5QrcodeSupportedFormats.UPC_E,Html5QrcodeSupportedFormats.CODE_128];
+    barcodeScanner=new Html5Qrcode('barcodeReader',{formatsToSupport:formats,verbose:false});
+    await barcodeScanner.start({facingMode:'environment'},{fps:10,qrbox:{width:260,height:150},aspectRatio:1.5},async(decodedText)=>{
+      if(barcodeBusy)return;
+      barcodeBusy=true;
+      document.getElementById('barcodeManual').value=decodedText;
+      await stopBarcodeScanner();
+      await lookupBarcode(decodedText);
+      barcodeBusy=false;
+    },()=>{});
+    barcodeStatus('Point your camera at the barcode on the package. Keep the barcode inside the scanning frame.');
+  }catch(error){
+    barcodeScanner=null;reader.classList.add('hidden');
+    document.getElementById('startBarcodeScan').classList.remove('hidden');
+    document.getElementById('stopBarcodeScan').classList.add('hidden');
+    barcodeStatus('Could not start the camera: '+(error?.message||'camera permission may be blocked')+'. You can enter the barcode manually.',true);
+  }
+}
+async function stopBarcodeScanner(){
+  const reader=document.getElementById('barcodeReader');
+  if(barcodeScanner){try{if(barcodeScanner.isScanning)await barcodeScanner.stop();barcodeScanner.clear()}catch(e){}barcodeScanner=null}
+  if(reader)reader.classList.add('hidden');
+  const start=document.getElementById('startBarcodeScan'),stop=document.getElementById('stopBarcodeScan');
+  if(start)start.classList.remove('hidden');if(stop)stop.classList.add('hidden');
+}
+function nutrientNumber(obj,keys){for(const key of keys){const raw=obj?.[key];if(raw===null||raw===undefined||raw==='')continue;const n=Number(raw);if(Number.isFinite(n)&&n>=0)return n}return null}
+function productToFood(product,barcode){
+  const n=product?.nutriments||{};
+  let kcal=nutrientNumber(n,['energy-kcal_100g','energy-kcal_value','energy-kcal']);
+  if(kcal===null){const kj=nutrientNumber(n,['energy_100g','energy-kj_100g']);if(kj!==null)kcal=kj/4.184}
+  const p=nutrientNumber(n,['proteins_100g']),c=nutrientNumber(n,['carbohydrates_100g']),f=nutrientNumber(n,['fat_100g']);
+  if([kcal,p,c,f].some(v=>v===null))return null;
+  const name=(product.product_name_en||product.product_name||product.abbreviated_product_name||'').trim();
+  if(!name)return null;
+  const brand=(product.brands||'').trim();
+  return {id:Date.now(),name:brand?name+' ('+brand+')':name,kcal:fmt(kcal),p:fmt(p),c:fmt(c),f:fmt(f),category:'Packaged foods',custom:true,barcode:String(barcode),source:'Open Food Facts',servingSize:product.serving_size||'',quantity:product.quantity||'',image:product.image_front_url||product.image_url||'',countries:product.countries_tags||[]};
+}
+async function lookupBarcode(raw){
+  const code=String(raw||'').replace(/[^0-9]/g,'');
+  const result=document.getElementById('barcodeResult');result.innerHTML='';lastScannedProduct=null;
+  if(!/^\d{8,14}$/.test(code)){barcodeStatus('Enter a valid UPC or EAN barcode number between 8 and 14 digits.',true);return}
+  const existing=allFoods().find(f=>String(f.barcode||'')===code);
+  if(existing){selectedFood=existing;document.getElementById('selectedFood').textContent=existing.name+' selected · nutrition per 100 g';barcodeStatus('This product is already in your food library. It is selected and ready to add.');result.innerHTML='<div class="notice">Found in your saved foods: <strong>'+esc(existing.name)+'</strong></div>';return}
+  barcodeStatus('Looking up barcode '+code+' in Open Food Facts…');
+  try{
+    const url='https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(code)+'.json?fields=code,product_name,product_name_en,abbreviated_product_name,brands,quantity,serving_size,nutriments,image_front_url,image_url,countries_tags';
+    const response=await fetch(url,{headers:{Accept:'application/json'}});
+    if(!response.ok)throw new Error('The food database returned HTTP '+response.status);
+    const data=await response.json();
+    if(data.status!==1||!data.product){document.getElementById('customFoodBarcode').value=code;barcodeStatus('Product not found. Enter the package name and nutrition label below. The barcode will be saved for next time.',true);return}
+    const food=productToFood(data.product,code);
+    if(!food){document.getElementById('customFoodName').value=(data.product.product_name_en||data.product.product_name||'');document.getElementById('customFoodBarcode').value=code;barcodeStatus('Product found, but its nutrition information is incomplete. Enter the values from the package below. The barcode will be saved for next time.',true);return}
+    lastScannedProduct=food;selectedFood=food;
+    document.getElementById('selectedFood').textContent=food.name+' selected · nutrition per 100 g';
+    const safeImage=/^https?:\/\//i.test(food.image)?food.image:'';const image=safeImage?'<img src="'+esc(safeImage)+'" alt="Product image" loading="lazy">':'';
+    result.innerHTML='<div class="barcode-panel"><div class="barcode-product">'+image+'<div><strong>'+esc(food.name)+'</strong><div class="muted">'+esc(food.quantity||'Packaged food')+' · '+esc(food.servingSize||'')+'</div></div></div><div class="muted" style="margin-top:8px">Per 100 g: '+food.kcal+' kcal · Protein '+food.p+' g · Carbs '+food.c+' g · Fat '+food.f+' g</div><div class="actions" style="margin-top:9px"><button class="btn" onclick="useScannedFood()">Use this food</button><button class="btn secondary" onclick="saveScannedFood()">Save to my foods</button></div><div class="muted" style="margin-top:7px">Check these values against the package. Data from <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener">Open Food Facts</a> is community maintained and entries can be incomplete or outdated.</div></div>';
+    barcodeStatus('Product found. Review the nutrition values before logging it.');
+  }catch(error){barcodeStatus('Could not reach the food database: '+(error?.message||'network error')+'. Try again or enter the food manually.',true)}
+}
+function useScannedFood(){if(!lastScannedProduct)return;selectedFood=lastScannedProduct;document.getElementById('selectedFood').textContent=selectedFood.name+' selected · nutrition per 100 g';document.getElementById('foodGrams').focus();barcodeStatus('Food selected. Choose a portion size and add it to your diary.')}
+function saveScannedFood(){if(!lastScannedProduct)return;const food={...lastScannedProduct,id:Date.now()};privateLibrary.foods.unshift(food);savePrivateLibrary();selectedFood=food;renderFoodPicker();renderLibrary();document.getElementById('selectedFood').textContent=food.name+' saved and selected · nutrition per 100 g';barcodeStatus('Saved to your private food library. You can find it by searching its name or scanning the barcode again.')}
 function renderFoodPicker(){let q=(document.getElementById('foodSearch')?.value||'').toLowerCase();let list=allFoods().filter(f=>f.name.toLowerCase().includes(q)).slice(0,30);document.getElementById('foodPicker').innerHTML=list.map(f=>`<div class="food-result"><div><strong>${esc(f.name)}</strong><small>${f.kcal} kcal · P ${f.p}g · C ${f.c}g · F ${f.f}g / 100g</small></div><button class="btn small secondary" onclick="selectFood(${f.id})">Select</button></div>`).join('')||'<div class="empty">No matching foods.</div>'}
 function selectFood(id){selectedFood=allFoods().find(f=>f.id===id);document.getElementById('selectedFood').textContent=selectedFood.name+' selected · nutrition per 100 g';}
-function addFood(){if(!selectedFood){alert('Select a food first.');return}let grams=+document.getElementById('foodGrams').value;if(!(grams>0)){alert('Enter a portion greater than zero.');return}let ratio=grams/100,item={id:Date.now(),foodId:selectedFood.id,name:selectedFood.name,meal:document.getElementById('foodMeal').value,grams,kcal:fmt(selectedFood.kcal*ratio),p:fmt(selectedFood.p*ratio),c:fmt(selectedFood.c*ratio),f:fmt(selectedFood.f*ratio)};let date=document.getElementById('diaryDate').value||today();state.diary[date]=state.diary[date]||[];state.diary[date].push(item);persist();renderNutrition();selectedFood=null;document.getElementById('selectedFood').textContent='Food added. Choose another food to continue.'}
-function saveCustomFood(){let name=document.getElementById('customFoodName').value.trim(),kcal=+document.getElementById('customFoodKcal').value,p=+document.getElementById('customFoodP').value,c=+document.getElementById('customFoodC').value,f=+document.getElementById('customFoodF').value;if(!name||[kcal,p,c,f].some(x=>!Number.isFinite(x)||x<0)){alert('Enter a name and valid nutrition values.');return}privateLibrary.foods.unshift({id:Date.now(),name,kcal,p,c,f,category:'My foods',custom:true});savePrivateLibrary();renderFoodPicker();renderLibrary();document.getElementById('customFoodName').value='';['customFoodKcal','customFoodP','customFoodC','customFoodF'].forEach(id=>document.getElementById(id).value='');alert('Food saved to your private library.')}
+function addFood(){if(!selectedFood){alert('Select a food first.');return}let grams=+document.getElementById('foodGrams').value;if(!(grams>0)){alert('Enter a portion greater than zero.');return}let ratio=grams/100,item={id:Date.now(),foodId:selectedFood.id,barcode:selectedFood.barcode||null,name:selectedFood.name,meal:document.getElementById('foodMeal').value,grams,kcal:fmt(selectedFood.kcal*ratio),p:fmt(selectedFood.p*ratio),c:fmt(selectedFood.c*ratio),f:fmt(selectedFood.f*ratio)};let date=document.getElementById('diaryDate').value||today();state.diary[date]=state.diary[date]||[];state.diary[date].push(item);persist();renderNutrition();selectedFood=null;document.getElementById('selectedFood').textContent='Food added. Choose another food to continue.'}
+function saveCustomFood(){let name=document.getElementById('customFoodName').value.trim(),kcal=+document.getElementById('customFoodKcal').value,p=+document.getElementById('customFoodP').value,c=+document.getElementById('customFoodC').value,f=+document.getElementById('customFoodF').value,barcode=document.getElementById('customFoodBarcode').value.replace(/[^0-9]/g,'');if(!name||[kcal,p,c,f].some(x=>!Number.isFinite(x)||x<0)){alert('Enter a name and valid nutrition values.');return}if(barcode&&!/^\d{8,14}$/.test(barcode)){alert('Enter a valid barcode between 8 and 14 digits, or leave it blank.');return}privateLibrary.foods.unshift({id:Date.now(),name,kcal,p,c,f,category:'My foods',custom:true,barcode:barcode||null});savePrivateLibrary();renderFoodPicker();renderLibrary();document.getElementById('customFoodName').value='';['customFoodKcal','customFoodP','customFoodC','customFoodF','customFoodBarcode'].forEach(id=>document.getElementById(id).value='');alert('Food saved to your private library.')}
 function saveMealFromToday(){let date=document.getElementById('diaryDate').value||today(),items=dayFoods(date);let name=document.getElementById('saveMealName').value.trim();if(!name||!items.length){alert('Enter a meal name and log at least one food for this date.');return}privateLibrary.meals.unshift({id:Date.now(),name,items:items.map(x=>({...x,id:Date.now()+Math.random()})),createdAt:today()});savePrivateLibrary();renderSavedMeals();document.getElementById('saveMealName').value='';alert('Meal saved to your private library.')}
 function renderSavedMeals(){let el=document.getElementById('savedMeals');if(!el)return;if(!privateLibrary.meals.length){el.className='empty';el.textContent='Save a meal to reuse it here.';return}el.className='';el.innerHTML=privateLibrary.meals.map(m=>{let t=totals(m.items);return `<div class="item"><div><strong>${esc(m.name)}</strong><small class="muted">${m.items.length} foods · ${Math.round(t.kcal)} kcal · P ${fmt(t.p)}g · C ${fmt(t.c)}g · F ${fmt(t.f)}g</small></div><div class="actions"><button class="btn small secondary" onclick="logSavedMeal(${m.id})">Add to diary</button><button class="btn small danger" onclick="deleteSavedMeal(${m.id})">Delete</button></div></div>`}).join('')}
 function logSavedMeal(id){let m=privateLibrary.meals.find(x=>x.id===id);if(!m)return;let date=document.getElementById('diaryDate').value||today(),meal=document.getElementById('foodMeal').value;state.diary[date]=state.diary[date]||[];m.items.forEach(x=>state.diary[date].push({...x,id:Date.now()+Math.random(),meal,sourceMeal:m.name}));persist();renderNutrition();alert('Saved meal added to your diary.')}
@@ -572,10 +662,11 @@ async function viewAthlete(id){
   <p class="muted">This view is read only. Athlete nutrition and bodyweight data remain private to their account unless your coaching arrangement includes reviewing those records.</p>`;
 }
 function showPage(id){
+  if(id!=='nutrition'&&barcodeScanner)stopBarcodeScanner();
   document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));
   document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));
   if(id==='dashboard')refreshDashboard();
-  if(id==='nutrition')renderNutrition();
+  if(id==='nutrition'){renderNutrition();renderSavedMeals()}
   if(id==='workouts'){renderExercisePicker();renderSavedWorkouts()}
   if(id==='tracker'){renderTrackerTemplates();renderActiveWorkout()}
   if(id==='library')renderLibrary();
